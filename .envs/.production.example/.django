@@ -1,0 +1,19 @@
+# Template: copy to .envs/.production/.django on the server (gitignored) and fill in.
+# ------------------------------------------------------------------------------
+DJANGO_SETTINGS_MODULE=config.settings.production
+# python -c "import secrets; print(secrets.token_urlsafe(50))"
+DJANGO_SECRET_KEY=
+DJANGO_ALLOWED_HOSTS=example.com
+DJANGO_CSRF_TRUSTED_ORIGINS=https://example.com
+# Keep the admin off /admin/ in production.
+DJANGO_ADMIN_URL=admin-change-this/
+DJANGO_TIME_ZONE=Africa/Cairo
+DJANGO_DEFAULT_FROM_EMAIL=
+# SMTP provider (Mailgun, Brevo, SES…)
+DJANGO_EMAIL_HOST=smtp.example.com
+DJANGO_EMAIL_PORT=587
+DJANGO_EMAIL_USER=
+DJANGO_EMAIL_PASSWORD=
+
+# Gunicorn (Phase 7). Each worker ≈ 75 MB: 2 on a 1 GB server.
+GUNICORN_WORKERS=2

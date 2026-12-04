@@ -1,0 +1,8 @@
+# Local development only: safe to commit, never used on a server.
+# Real local secrets (OAuth keys…) go in .envs/.local/.django.secrets (gitignored).
+# ------------------------------------------------------------------------------
+DJANGO_TIME_ZONE=Africa/Cairo
+
+# Email → Mailpit (web UI on http://localhost:8025)
+DJANGO_EMAIL_HOST=mailpit
+DJANGO_EMAIL_PORT=1025

@@ -1,0 +1,7 @@
+# Local development only: safe to commit.
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=maryema
+POSTGRES_USER=maryema
+POSTGRES_PASSWORD=local-dev-password

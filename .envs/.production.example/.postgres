@@ -1,0 +1,9 @@
+# Template: copy to .envs/.production/.postgres on the server (gitignored) and fill in.
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=maryema
+# Not "postgres": the backup scripts refuse to run as the superuser.
+POSTGRES_USER=maryema
+# python -c "import secrets; print(secrets.token_urlsafe(32))"
+POSTGRES_PASSWORD=
