@@ -1,0 +1,21 @@
+"""The HTTP API: one NinjaAPI, mounted at /api/v1/ in config/urls.py.
+
+Each app adds its own Router here, e.g. api.add_router("/products/", router).
+Interactive docs: /api/v1/docs · OpenAPI schema: /api/v1/openapi.json
+"""
+
+from django.http import HttpRequest
+from ninja import NinjaAPI
+from ninja import Schema
+
+api = NinjaAPI(title="Maryema API", version="1.0.0")
+
+
+class HealthOut(Schema):
+    status: str
+
+
+@api.get("/health", response=HealthOut, tags=["meta"], summary="Liveness check")
+def health(request: HttpRequest) -> HealthOut:
+    """Answers without touching the database: for proxies and deploy checks."""
+    return HealthOut(status="ok")

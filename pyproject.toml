@@ -1,0 +1,10 @@
+[project]
+name = "maryema"
+version = "0.1.0"
+description = "An online store for clothes and accessories."
+requires-python = "==3.14.*"
+dependencies = [
+    "django>=6.1,<6.2",
+    "django-environ>=0.14.0",
+    "django-ninja>=1.8.0",
+]
