@@ -1,0 +1,82 @@
+# Production stack. On the server, ./.env (gitignored) provides DOMAIN,
+# ACME_EMAIL and (Phase 8) COMPOSE_FILE / IMAGE_TAG.
+#
+#   internet → traefik :443 (TLS) ─┬─▶ django:5000 (gunicorn + WhiteNoise /static/)
+#                                  └─▶ nginx:80    (/media/ uploads)
+#   django ─▶ postgres:5432
+
+volumes:
+  production_postgres_data: {}
+  production_postgres_data_backups: {}
+  production_traefik: {}
+  production_django_media: {}
+
+services:
+  django: &django
+    build:
+      context: .
+      dockerfile: ./compose/production/django/Dockerfile
+    image: maryema_production_django
+    # Back after a crash or a server reboot; a deliberate `stop` stays stopped.
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - production_django_media:/app/maryema/media
+    env_file:
+      - ./.envs/.production/.django
+      - ./.envs/.production/.postgres
+    command: /start
+
+  postgres:
+    build:
+      context: .
+      dockerfile: ./compose/production/postgres/Dockerfile
+    image: maryema_production_postgres
+    restart: unless-stopped
+    volumes:
+      - production_postgres_data:/var/lib/postgresql
+      - production_postgres_data_backups:/backups
+    env_file:
+      - ./.envs/.production/.postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  traefik:
+    build:
+      context: .
+      dockerfile: ./compose/production/traefik/Dockerfile
+    image: maryema_production_traefik
+    restart: unless-stopped
+    depends_on:
+      - django
+      - nginx
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in the server's .env}
+    command:
+      - --providers.file.filename=/etc/traefik/dynamic.yml
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=web-secure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.web-secure.address=:443
+      - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:?Set ACME_EMAIL in the server's .env}
+      - --certificatesresolvers.letsencrypt.acme.storage=/etc/traefik/acme/acme.json
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+    volumes:
+      - production_traefik:/etc/traefik/acme
+    ports:
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+
+  nginx:
+    build:
+      context: .
+      dockerfile: ./compose/production/nginx/Dockerfile
+    image: maryema_production_nginx
+    restart: unless-stopped
+    volumes:
+      - production_django_media:/usr/share/nginx/media:ro

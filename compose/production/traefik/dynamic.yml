@@ -1,0 +1,38 @@
+# Routing ("dynamic" configuration). Entry points and Let's Encrypt are the
+# "static" configuration: flags in docker-compose.production.yml, so the domain
+# and certificate e-mail come from the server's .env, not from this repository.
+http:
+  routers:
+    # Everything on the domain → Django (gunicorn).
+    django:
+      rule: 'Host(`{{ env "DOMAIN" }}`)'
+      entryPoints: [web-secure]
+      middlewares: [security-headers]
+      service: django
+      tls:
+        certResolver: letsencrypt
+
+    # /media/… → nginx. Longer rule = higher priority, so this wins over `django`.
+    media:
+      rule: 'Host(`{{ env "DOMAIN" }}`) && PathPrefix(`/media/`)'
+      entryPoints: [web-secure]
+      middlewares: [security-headers]
+      service: nginx
+      tls:
+        certResolver: letsencrypt
+
+  middlewares:
+    security-headers:
+      headers:
+        contentTypeNosniff: true
+        referrerPolicy: same-origin
+
+  services:
+    django:
+      loadBalancer:
+        servers:
+          - url: http://django:5000
+    nginx:
+      loadBalancer:
+        servers:
+          - url: http://nginx:80

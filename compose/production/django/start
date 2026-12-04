@@ -1,0 +1,18 @@
+#!/bin/bash
+# The django service's command in production.
+# No `migrate` here: the deploy script migrates BEFORE the new containers start,
+# so the app never runs against a schema it doesn't expect (and N replicas
+# don't race to migrate).
+# --no-control-socket: gunicorn 27+ otherwise tries to create ~/.gunicorn/ for
+# its control interface (unused here), in a folder the django user can't write.
+
+set -o errexit
+set -o pipefail
+set -o nounset
+
+exec gunicorn config.wsgi \
+    --bind 0.0.0.0:5000 \
+    --workers "${GUNICORN_WORKERS:-2}" \
+    --timeout 60 \
+    --access-logfile - \
+    --no-control-socket
