@@ -1,0 +1,52 @@
+# Weekly dependency update PRs. Docs:
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+
+updates:
+  # Python packages (pyproject.toml + uv.lock)
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      # Minor + patch bumps arrive as ONE PR; majors come one by one.
+      python:
+        update-types: [minor, patch]
+    ignore:
+      # A new Django feature release (e.g. 6.1 → 6.2) is a decision, not a weekly chore.
+      - dependency-name: django
+        update-types: [version-update:semver-major, version-update:semver-minor]
+
+  # Actions used in .github/workflows/
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # Base images in the Dockerfiles (python/uv, postgres, traefik, nginx)
+  - package-ecosystem: docker
+    directories:
+      - /compose/local/django
+      - /compose/production/django
+      - /compose/production/postgres
+      - /compose/production/traefik
+      - /compose/production/nginx
+    schedule:
+      interval: weekly
+      day: monday
+    ignore:
+      # Postgres 18 → 19 needs a data migration (pg_upgrade): do it by hand.
+      - dependency-name: postgres
+        update-types: [version-update:semver-major]
+
+  # Images referenced directly in compose files (mailpit, redis…)
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
