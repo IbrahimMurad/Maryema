@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 import environ
+from django.utils.translation import gettext_lazy as _
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 # config/settings/base.py → up 3 levels = repo root
@@ -31,13 +32,18 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # third-party
     "ninja",  # serves the API docs' static files (Swagger UI)
-    # my apps: added one by one, once the models are designed
+    # my apps
+    "maryema.core",
+    "maryema.users",
+    "maryema.catalog",
+    "maryema.store",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",  # serves /static/ in production
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",  # Accept-Language → active language
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -101,7 +107,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/stable/topics/i18n/
 
-LANGUAGE_CODE = "en-us"
+# Arabic first; English is optional per text and falls back to Arabic.
+LANGUAGE_CODE = "ar"
+LANGUAGES = [("ar", _("Arabic")), ("en", _("English"))]
 
 TIME_ZONE = env("DJANGO_TIME_ZONE", default="UTC")
 
@@ -123,8 +131,8 @@ STATICFILES_DIRS = [APPS_DIR / "static"]  # project-wide static files
 MEDIA_URL = "media/"
 MEDIA_ROOT = APPS_DIR / "media"  # user uploads
 
-# AUTH_USER_MODEL: set when the users app is added, BEFORE the first migrate
-# (Django can't switch user models once auth tables exist).
+# Set before the first migrate: Django can't switch user models once auth tables exist.
+AUTH_USER_MODEL = "users.User"
 
 
 # Email

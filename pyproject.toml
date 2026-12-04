@@ -8,6 +8,7 @@ dependencies = [
     "django-environ>=0.14.0",
     "django-ninja>=1.8.0",
     "gunicorn>=27.0.1",
+    "pillow>=13.0.0",
     "psycopg[binary]>=3.3.9",
     "whitenoise>=6.12.0",
 ]
@@ -50,6 +51,10 @@ select = [
 ]
 ignore = [
     "RUF012",  # mutable class attrs need ClassVar: noisy with Django Meta/admin
+    # "confusable" letters: Arabic text is intended in this project, not a typo
+    "RUF001",
+    "RUF002",
+    "RUF003",
 ]
 
 [tool.ruff.lint.per-file-ignores]

@@ -23,3 +23,9 @@ MAILERS = {"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend
 # Tests never run collectstatic: don't scan STATIC_ROOT at startup
 # (WhiteNoise would warn "No directory at: …/staticfiles/" on every request).
 WHITENOISE_AUTOREFRESH = True
+
+# Uploaded files (product photos) stay in memory: tests never write to disk.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.InMemoryStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
