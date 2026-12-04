@@ -1,0 +1,50 @@
+# Local development stack: `just up` → http://localhost:8000
+volumes:
+  maryema_local_postgres_data: {}
+  maryema_local_postgres_data_backups: {}
+
+services:
+  django: &django            # anchor: other services can reuse this block
+    build:
+      context: .
+      dockerfile: ./compose/local/django/Dockerfile
+    image: maryema_local_django
+    container_name: maryema_local_django
+    depends_on:
+      postgres:
+        condition: service_healthy   # wait until Postgres accepts connections
+      mailpit:
+        condition: service_started
+    volumes:
+      - .:/app:z                     # live code: edit on the host, reload in the container
+    env_file:
+      - ./.envs/.local/.django
+      - ./.envs/.local/.postgres
+      - path: ./.envs/.local/.django.secrets
+        required: false
+    ports:
+      - "8000:8000"
+    command: /start
+
+  postgres:
+    build:
+      context: .
+      dockerfile: ./compose/production/postgres/Dockerfile
+    image: maryema_production_postgres
+    container_name: maryema_local_postgres
+    volumes:
+      - maryema_local_postgres_data:/var/lib/postgresql
+      - maryema_local_postgres_data_backups:/backups
+    env_file:
+      - ./.envs/.local/.postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  mailpit:
+    image: docker.io/axllent/mailpit:latest
+    container_name: maryema_local_mailpit
+    ports:
+      - "8025:8025"                  # web UI: every email Django sends lands here

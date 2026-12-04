@@ -1,0 +1,17 @@
+# Keep the build context small and secrets out of image layers.
+.git
+.github
+.venv
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+htmlcov
+.coverage
+staticfiles
+media
+db.sqlite3
+node_modules
+# Secrets: `COPY . /app` would otherwise bake them into a layer.
+.env
+.envs/
