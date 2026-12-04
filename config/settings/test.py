@@ -19,3 +19,7 @@ PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 
 # Emails go to an in-memory outbox (pytest-django: `mailoutbox` fixture).
 MAILERS = {"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}
+
+# Tests never run collectstatic: don't scan STATIC_ROOT at startup
+# (WhiteNoise would warn "No directory at: …/staticfiles/" on every request).
+WHITENOISE_AUTOREFRESH = True
