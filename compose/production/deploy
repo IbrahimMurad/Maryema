@@ -1,0 +1,37 @@
+#!/bin/bash
+# Deploy on the server, from anywhere:
+#
+#   compose/production/deploy             # the newest commit on main
+#   compose/production/deploy <full sha>  # a given commit, e.g. to roll back
+#
+# Images are pinned to the commit (IMAGE_TAG in .env). If the "Build images"
+# workflow hasn't pushed them yet, the pull fails ("manifest unknown") and
+# nothing changes: wait for it, then run this again.
+
+set -o errexit
+set -o pipefail
+set -o nounset
+
+# The body is a function called on the last line: `git pull` may rewrite this
+# very file, and bash reads a script while running it. Wrapped, it's all read first.
+main() {
+  cd "$(dirname "$0")/../.."
+
+  git pull --ff-only
+  local tag="${1:-$(git rev-parse HEAD)}"
+  echo "Deploying ${tag}"
+
+  # A variable from the shell beats the one in .env. Pull first: if the images
+  # aren't there, stop with .env (and every running container) untouched.
+  IMAGE_TAG="${tag}" docker compose pull
+  sed -i "s|^IMAGE_TAG=.*|IMAGE_TAG=${tag}|" .env
+
+  docker compose run --rm django python manage.py migrate   # schema first, then the new code
+  docker compose up -d --no-build --remove-orphans
+  docker image prune -af --filter "until=720h"              # keep a month for rollbacks
+
+  docker compose ps
+}
+
+main "$@"
+exit

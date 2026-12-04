@@ -1,0 +1,64 @@
+#!/bin/bash
+# Run ONCE on the server, from anywhere: writes the three gitignored settings
+# files from the templates in .envs/.production.example/, with fresh secrets.
+#
+#   compose/production/make-envs example.com you@example.com
+#
+# Never overwrites: delete a file first to make it again.
+
+set -o errexit
+set -o pipefail
+set -o nounset
+
+if [ "$#" -ne 2 ]; then
+  echo "Usage: compose/production/make-envs <domain> <e-mail for Let's Encrypt>" >&2
+  exit 1
+fi
+domain="$1"
+email="$2"
+
+cd "$(dirname "$0")/../.."
+templates=.envs/.production.example
+
+for file in .envs/.production/.django .envs/.production/.postgres .env; do
+  if [ -e "$file" ]; then
+    echo "$file already exists; delete it first to make it again." >&2
+    exit 1
+  fi
+done
+
+# Letters and digits only: safe in any file format or URL.
+random() {
+  tr -dc 'A-Za-z0-9' </dev/urandom | head -c "$1" || true
+}
+
+# One gunicorn worker ≈ 75 MB: 2 on a 1 GB server, 3 above.
+memory_kb="$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo)"
+if [ "$memory_kb" -lt 1600000 ]; then workers=2; else workers=3; fi
+
+mkdir -p .envs/.production
+umask 077   # the new files: readable by this user only
+
+sed \
+  -e "s|^DJANGO_SECRET_KEY=.*|DJANGO_SECRET_KEY=$(random 64)|" \
+  -e "s|^DJANGO_ALLOWED_HOSTS=.*|DJANGO_ALLOWED_HOSTS=${domain}|" \
+  -e "s|^DJANGO_CSRF_TRUSTED_ORIGINS=.*|DJANGO_CSRF_TRUSTED_ORIGINS=https://${domain}|" \
+  -e "s|^DJANGO_ADMIN_URL=.*|DJANGO_ADMIN_URL=admin-$(random 20)/|" \
+  -e "s|^DJANGO_DEFAULT_FROM_EMAIL=.*|DJANGO_DEFAULT_FROM_EMAIL=noreply@${domain}|" \
+  -e "s|^GUNICORN_WORKERS=.*|GUNICORN_WORKERS=${workers}|" \
+  "$templates/.django" >.envs/.production/.django
+
+sed \
+  -e "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(random 40)|" \
+  "$templates/.postgres" >.envs/.production/.postgres
+
+sed \
+  -e "s|^IMAGE_TAG=.*|IMAGE_TAG=$(git rev-parse HEAD)|" \
+  -e "s|^DOMAIN=.*|DOMAIN=${domain}|" \
+  -e "s|^ACME_EMAIL=.*|ACME_EMAIL=${email}|" \
+  "$templates/server.env" >.env
+
+echo "Wrote .envs/.production/.django, .envs/.production/.postgres and .env."
+echo "Still to fill in by hand: the SMTP settings in .envs/.production/.django."
+echo "Admin: https://${domain}/$(sed -n 's/^DJANGO_ADMIN_URL=//p' .envs/.production/.django)"
+echo "Keep a copy of the three files in a password manager: they are not in git."
