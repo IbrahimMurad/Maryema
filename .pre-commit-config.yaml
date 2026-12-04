@@ -1,0 +1,48 @@
+# Runs on every `git commit` (after `uv run pre-commit install`) and in CI.
+exclude: "/migrations/"
+default_install_hook_types: [pre-commit]
+
+repos:
+  # Generic file hygiene (pure Python hooks, versions pinned by `rev`).
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--unsafe]          # syntax only: allows compose tags like !reset
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: debug-statements
+      - id: detect-private-key
+
+  # Rewrites old Django idioms to the target version's.
+  - repo: https://github.com/adamchainz/django-upgrade
+    rev: "1.33.0"
+    hooks:
+      - id: django-upgrade
+        args: [--target-version, auto]  # reads the Django range in pyproject.toml
+
+  # ruff and mypy run from the project's own venv (`uv run`), so their
+  # versions come from uv.lock: one source of truth, updated by Dependabot.
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix --exit-non-zero-on-fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+        args: [maryema, config]

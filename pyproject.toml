@@ -8,3 +8,86 @@ dependencies = [
     "django-environ>=0.14.0",
     "django-ninja>=1.8.0",
 ]
+
+[dependency-groups]
+dev = [
+    "coverage>=7.18.0",
+    "django-stubs[compatible-mypy]>=6.1.2",
+    "factory-boy>=3.3.3",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.6",
+]
+
+# ==== ruff (linter + formatter) ====
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+extend-exclude = ["*/migrations/*.py", "staticfiles/*"]
+
+[tool.ruff.lint]
+select = [
+    "F",    # pyflakes: unused imports/variables, undefined names
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "I",    # isort: import order
+    "N",    # pep8 naming
+    "UP",   # pyupgrade: modern syntax for target-version
+    "B",    # bugbear: likely bugs
+    "S",    # bandit: security
+    "DJ",   # django-specific
+    "DTZ",  # naive datetimes
+    "T20",  # print() left behind
+    "C4",   # comprehensions
+    "SIM",  # simplify
+    "PTH",  # pathlib over os.path
+    "RUF",  # ruff's own rules
+]
+ignore = [
+    "RUF012",  # mutable class attrs need ClassVar: noisy with Django Meta/admin
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S106"]  # assert + hard-coded passwords are fine in tests
+"conftest.py" = ["S101"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+# ==== mypy (type checker) ====
+[tool.mypy]
+python_version = "3.14"
+check_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+plugins = ["mypy_django_plugin.main"]
+
+[[tool.mypy.overrides]]
+module = "*.migrations.*"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+# factory-boy's Factory() returns the model at runtime, but its typing says
+# "a Factory". Treat it as untyped so SomeFactory() is usable in tests.
+module = ["factory", "factory.*"]
+follow_imports = "skip"
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+# ==== pytest ====
+[tool.pytest.ini_options]
+addopts = "--ds=config.settings.test --reuse-db"
+python_files = ["tests.py", "test_*.py"]
+
+# ==== coverage ====
+[tool.coverage.run]
+include = ["maryema/**", "config/**"]
+omit = ["*/migrations/*", "*/tests/*", "config/settings/*", "config/wsgi.py", "config/asgi.py"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
