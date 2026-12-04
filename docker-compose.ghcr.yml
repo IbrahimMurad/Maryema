@@ -1,0 +1,28 @@
+# Overlay for the SERVER: swap the locally built images for the ones the
+# build-images workflow pushed to GHCR, and never build there.
+#
+#   docker compose -f docker-compose.production.yml -f docker-compose.ghcr.yml pull
+#
+# The server's .env sets COMPOSE_FILE so both files apply to every command:
+#   COMPOSE_FILE=docker-compose.production.yml:docker-compose.ghcr.yml
+#   IMAGE_TAG=<commit SHA>   (the deploy script sets it; `latest` = newest main)
+
+x-ghcr: &ghcr
+  build: !reset null
+
+services:
+  django:
+    <<: *ghcr
+    image: ghcr.io/ibrahimmurad/maryema-django:${IMAGE_TAG:-latest}
+
+  postgres:
+    <<: *ghcr
+    image: ghcr.io/ibrahimmurad/maryema-postgres:${IMAGE_TAG:-latest}
+
+  traefik:
+    <<: *ghcr
+    image: ghcr.io/ibrahimmurad/maryema-traefik:${IMAGE_TAG:-latest}
+
+  nginx:
+    <<: *ghcr
+    image: ghcr.io/ibrahimmurad/maryema-nginx:${IMAGE_TAG:-latest}
