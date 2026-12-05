@@ -1,0 +1,165 @@
+.page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 16px;
+  animation: mry-fade 0.3s ease;
+}
+
+.layout,
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.line {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  animation: mry-rise 0.3s ease;
+}
+
+.photo {
+  width: 76px;
+  height: 100px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lineText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lineTotal {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lineActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.remove {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: transparent;
+  color: var(--brick);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sumRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.later {
+  color: var(--muted);
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+}
+
+.total {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.payNote {
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sand);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.payNote svg {
+  flex: none;
+}
+
+.checkout {
+  width: 100%;
+  font-size: 16px;
+}
+
+/* Wide screens: the summary and checkout button beside the lines. */
+@media (min-width: 900px) {
+  .page {
+    padding: 24px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .aside {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}

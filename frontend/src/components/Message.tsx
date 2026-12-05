@@ -9,19 +9,21 @@ import styles from "./Message.module.css";
 type Props = {
   title: string;
   sub?: string;
-  /** The logo by default; an icon draws the swaying round badge instead. */
+  /** The logo by default; an icon draws the round badge instead. */
   icon?: IconName;
+  /** How the badge's icon moves: a brick sway (saved) or an ink bob (bag). */
+  motion?: "sway" | "bob";
   action?: { label: string; onClick: () => void };
   children?: ReactNode;
 };
 
 /** Centered art, a title, a line of help and one way forward: empty and error states. */
-export function Message({ title, sub, icon, action, children }: Props) {
+export function Message({ title, sub, icon, motion = "sway", action, children }: Props) {
   return (
     <div className={styles.message}>
       {icon ? (
-        <span className={styles.badge}>
-          <span className={styles.sway}>
+        <span className={styles.badge} data-motion={motion}>
+          <span className={styles[motion]}>
             <Icon name={icon} size={42} />
           </span>
         </span>

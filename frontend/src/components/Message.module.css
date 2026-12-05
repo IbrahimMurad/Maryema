@@ -19,9 +19,18 @@
   justify-content: center;
 }
 
+.badge[data-motion="bob"] {
+  color: var(--ink);
+}
+
 .sway {
   display: inline-flex;
   animation: mry-sway 2.6s ease-in-out infinite;
+}
+
+.bob {
+  display: inline-flex;
+  animation: mry-bob 2.4s ease-in-out infinite;
 }
 
 .title {

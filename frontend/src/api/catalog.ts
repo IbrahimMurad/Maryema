@@ -40,6 +40,19 @@ export function useProductPages(query: ProductQuery, enabled = true) {
   });
 }
 
+/** Saved pieces by id; keeps showing them while a heart is untapped. */
+export function useSavedProducts(ids: number[]) {
+  const { lang } = useLanguage();
+  const sorted = [...ids].sort((a, b) => a - b);
+  return useQuery({
+    queryKey: ["saved", lang, sorted],
+    queryFn: ({ signal }) =>
+      get<Page<ProductCard>>("catalog/products", lang, { ids: sorted, page_size: 100 }, signal),
+    enabled: ids.length > 0,
+    placeholderData: keepPreviousData,
+  });
+}
+
 export function useFacets(query: ProductQuery, enabled = true) {
   const { lang } = useLanguage();
   return useQuery({

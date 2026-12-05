@@ -1,3 +1,4 @@
+import type { BagVariant } from "../../api/types";
 import { persisted, useStore } from "../../lib/persisted";
 
 /** One bag line: a colour in a size, by its variant id. */
@@ -15,6 +16,18 @@ const isBag = (value: unknown): value is BagLine[] =>
   );
 
 export const bagStore = persisted<BagLine[]>("mry-bag", [], isBag);
+
+/** The bag as the shop stands now: lines gone or sold out are dropped,
+ * quantities past what is left come down to it. */
+export function reconcile(lines: BagLine[], variants: BagVariant[]): { lines: BagLine[]; changed: boolean } {
+  const stock = new Map(variants.map((variant) => [variant.id, variant.stock]));
+  const next = lines.flatMap((line) => {
+    const left = stock.get(line.variantId) ?? 0;
+    return left > 0 ? [{ ...line, qty: Math.min(line.qty, left) }] : [];
+  });
+  const changed = next.length !== lines.length || next.some((line, i) => line.qty !== lines[i]?.qty);
+  return { lines: next, changed };
+}
 
 export const bag = {
   /** Add pieces, never past what is in stock. */
@@ -42,9 +55,11 @@ export const bag = {
   restore({ line, index }: { line: BagLine; index: number }) {
     bagStore.set((lines) => [...lines.slice(0, index), line, ...lines.slice(index)]);
   },
-  /** Drop lines the shop no longer sells. */
-  keepOnly(variantIds: Set<number>) {
-    bagStore.set((lines) => lines.filter((line) => variantIds.has(line.variantId)));
+  /** Bring the bag in line with fresh stock; true when anything changed. */
+  reconcile(variants: BagVariant[]): boolean {
+    const { lines, changed } = reconcile(bagStore.get(), variants);
+    if (changed) bagStore.set(lines);
+    return changed;
   },
   clear() {
     bagStore.set([]);
