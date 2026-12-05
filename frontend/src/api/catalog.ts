@@ -27,7 +27,7 @@ export function useProducts(query: ProductQuery, enabled = true) {
 export const PAGE_SIZE = 24;
 
 /** A list that grows with "Show more"; keeps the old list while filters change. */
-export function useProductPages(query: ProductQuery) {
+export function useProductPages(query: ProductQuery, enabled = true) {
   const { lang } = useLanguage();
   return useInfiniteQuery({
     queryKey: ["product-pages", lang, query],
@@ -36,6 +36,7 @@ export function useProductPages(query: ProductQuery) {
     initialPageParam: 1,
     getNextPageParam: (last, pages) => (pages.length * PAGE_SIZE < last.count ? pages.length + 1 : undefined),
     placeholderData: keepPreviousData,
+    enabled,
   });
 }
 

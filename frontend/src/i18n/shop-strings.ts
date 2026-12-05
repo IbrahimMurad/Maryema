@@ -146,6 +146,7 @@ export const ar = {
   chooseLength: "اختاري الطول الأول",
   onlyLeft: "باقي {n} بس!",
   saveAmount: "وفّري {amount}",
+  noResultsTitle: "مفيش نتايج لـ «{q}»",
 };
 
 export type Strings = Record<keyof typeof ar, string>;
@@ -295,4 +296,5 @@ export const en: Strings = {
   chooseLength: "Choose a length first",
   onlyLeft: "Only {n} left!",
   saveAmount: "Save {amount}",
+  noResultsTitle: "No results for “{q}”",
 };
