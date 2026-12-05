@@ -1,0 +1,120 @@
+.page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: mry-fade 0.3s ease;
+}
+
+.info {
+  padding: 20px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.crumb {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--plum);
+  text-decoration: none;
+}
+
+.name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.prices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.price[data-sale] {
+  color: var(--brick);
+}
+
+.old {
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.save {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--butter);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.related {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.related h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.skelPhoto {
+  height: 420px;
+  border-radius: 0;
+}
+
+/* Wide screens: photos at the start, details beside them. */
+@media (min-width: 900px) {
+  .page {
+    padding: 24px 24px 0;
+    box-sizing: border-box;
+    gap: 32px;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .media {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+
+  .info {
+    padding: 0;
+  }
+
+  .related {
+    padding: 0;
+  }
+
+  .skelPhoto {
+    height: auto;
+    aspect-ratio: 9 / 10;
+    border-radius: 20px;
+  }
+}

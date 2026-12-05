@@ -2,10 +2,13 @@ import type { Lang } from "../i18n/language";
 
 export class ApiError extends Error {
   readonly status: number;
+  /** The JSON the server answered with, e.g. the shortages of a 409. */
+  readonly body: unknown;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, body: unknown = null) {
     super(message);
     this.status = status;
+    this.body = body;
   }
 }
 
@@ -31,4 +34,16 @@ export async function get<T>(path: string, lang: Lang, params: Params = {}, sign
   });
   if (!response.ok) throw new ApiError(response.status, `${response.status} on ${path}`);
   return (await response.json()) as T;
+}
+
+/** POST JSON to /api/v1/<path>, answered in `lang`. */
+export async function post<T>(path: string, lang: Lang, body: unknown): Promise<T> {
+  const response = await fetch(`/api/v1/${path}`, {
+    method: "POST",
+    headers: { Accept: "application/json", "Accept-Language": lang, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const json: unknown = await response.json().catch(() => null);
+  if (!response.ok) throw new ApiError(response.status, `${response.status} on ${path}`, json);
+  return json as T;
 }

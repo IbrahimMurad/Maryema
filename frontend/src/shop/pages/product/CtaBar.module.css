@@ -1,0 +1,51 @@
+.bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  padding: 12px 16px calc(16px + var(--safe-bottom));
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+}
+
+.whatsapp,
+.add {
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.whatsapp {
+  width: 52px;
+  flex: none;
+  border: 1.5px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.add {
+  flex: 1;
+  gap: 8px;
+  border: 0;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Wide screens: the bar sits under the options, in the details column. */
+@media (min-width: 900px) {
+  .bar {
+    position: sticky;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    bottom: 16px;
+  }
+}

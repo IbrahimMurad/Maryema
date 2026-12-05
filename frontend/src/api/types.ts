@@ -71,6 +71,11 @@ export type Store = {
   exchange: string;
 };
 
+export type OrderLine = { variant_id: number; qty: number };
+export type WhatsAppOrder = { reference: string; text: string; url: string; total: number };
+/** A line the shop can't fill (409): `stock` is what is left, 0 when gone. */
+export type Shortage = { variant_id: number; stock: number };
+
 export type Sort = "new" | "price_low" | "price_high";
 
 /** Query of the product list and its facets; lists repeat (?colors=1&colors=2). */

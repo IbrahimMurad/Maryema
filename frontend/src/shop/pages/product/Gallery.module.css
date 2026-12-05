@@ -1,0 +1,103 @@
+.gallery {
+  position: relative;
+  height: 420px;
+  background: var(--sand);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: mry-fade 0.3s ease;
+}
+
+.badge {
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.badge[data-tone="sale"] { color: var(--butter); }
+.badge[data-tone="new"] { background: var(--plum); }
+
+.heart,
+.arrow {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.heart {
+  top: 10px;
+  inset-inline-end: 10px;
+  background: var(--white);
+}
+
+.heart[data-on] { color: var(--brick); }
+
+.arrow {
+  top: calc(50% - 22px);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.arrow[data-side="start"] { inset-inline-start: 8px; }
+.arrow[data-side="end"] { inset-inline-end: 8px; }
+
+.dots {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.dots button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--dot-idle);
+  transition: width 0.2s ease;
+}
+
+.dots [aria-pressed="true"] span {
+  width: 22px;
+  background: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .gallery {
+    height: auto;
+    aspect-ratio: 9 / 10;
+    border-radius: 20px;
+  }
+}

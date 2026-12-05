@@ -6,6 +6,8 @@ import { CategoriesPage } from "../shop/pages/CategoriesPage";
 import { HomePage } from "../shop/pages/HomePage";
 import { ListPage } from "../shop/pages/list/ListPage";
 import { NotFoundPage } from "../shop/pages/NotFoundPage";
+import { ProductPage } from "../shop/pages/product/ProductPage";
+import { SentPage } from "../shop/pages/SentPage";
 
 const handle = (value: ShopHandle) => value;
 
@@ -18,6 +20,8 @@ export const router = createBrowserRouter([
       { path: "c/:slug", element: <ListPage mode="category" />, handle: handle({ tab: "cats", bottom: "nav" }) },
       { path: "new", element: <ListPage mode="new" />, handle: handle({ tab: "cats", bottom: "nav" }) },
       { path: "sale", element: <ListPage mode="sale" />, handle: handle({ tab: "cats", bottom: "nav" }) },
+      { path: "p/:slug", element: <ProductPage />, handle: handle({ bottom: "cta" }) },
+      { path: "sent", element: <SentPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

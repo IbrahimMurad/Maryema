@@ -1,0 +1,58 @@
+.note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* The message as a sent chat bubble, at the end of the line. */
+.bubble {
+  align-self: flex-end;
+  max-width: 92%;
+  box-sizing: border-box;
+  background: var(--butter);
+  border-radius: 18px;
+  border-end-end-radius: 4px;
+  padding: 14px 16px;
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-line;
+  animation: mry-rise 0.35s ease;
+}
+
+.loading {
+  width: 80%;
+  height: 150px;
+  animation: none;
+}
+
+.error {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brick);
+}
+
+.error button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: var(--plum);
+}
+
+.to {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.open {
+  flex: 1;
+}

@@ -142,6 +142,10 @@ export const ar = {
   all: "الكل",
   emptyListTitle: "لسه مفيش قطع هنا",
   emptyListSub: "ارجعيلنا قريب، أو تصفحي الجديد",
+  chooseSize: "اختاري المقاس الأول",
+  chooseLength: "اختاري الطول الأول",
+  onlyLeft: "باقي {n} بس!",
+  saveAmount: "وفّري {amount}",
 };
 
 export type Strings = Record<keyof typeof ar, string>;
@@ -287,4 +291,8 @@ export const en: Strings = {
   all: "All",
   emptyListTitle: "Nothing here yet",
   emptyListSub: "Check back soon, or browse new in",
+  chooseSize: "Choose a size first",
+  chooseLength: "Choose a length first",
+  onlyLeft: "Only {n} left!",
+  saveAmount: "Save {amount}",
 };

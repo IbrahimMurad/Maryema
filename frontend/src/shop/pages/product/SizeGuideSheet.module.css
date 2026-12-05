@@ -1,0 +1,53 @@
+.note,
+.help {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.help {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 14px;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+
+.head span,
+.row span {
+  padding: 12px 14px;
+}
+
+.head {
+  background: var(--sand);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.row {
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.row span:first-child {
+  font-weight: 700;
+}
+
+.row[data-on] {
+  background: var(--hover);
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { money, percentOff, pieces, prettyPhone } from "./format";
+import { fill, money, percentOff, pieces, prettyPhone } from "./format";
 
 describe("money", () => {
   it("writes prices the way the design does", () => {
@@ -33,4 +33,11 @@ it("rounds the discount", () => {
 it("spaces an Egyptian WhatsApp number", () => {
   expect(prettyPhone("201001234567")).toBe("+20 100 123 4567");
   expect(prettyPhone("")).toBe("");
+});
+
+describe("fill", () => {
+  it("puts values in the template", () => {
+    expect(fill("باقي {n} بس!", { n: 2 })).toBe("باقي 2 بس!");
+    expect(fill("{missing}", {})).toBe("{missing}");
+  });
 });

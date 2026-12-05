@@ -1,0 +1,41 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepper span {
+  min-width: 32px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stepper[data-compact] {
+  border-radius: 12px;
+  background: transparent;
+}
+
+.stepper[data-compact] button {
+  width: 40px;
+  height: 40px;
+}
+
+.stepper[data-compact] span {
+  min-width: 24px;
+  font-size: 15px;
+}

@@ -29,3 +29,8 @@ export function prettyPhone(digits: string): string {
   if (/^20\d{10}$/.test(digits)) return `+20 ${digits.slice(2, 5)} ${digits.slice(5, 8)} ${digits.slice(8)}`;
   return digits ? `+${digits}` : "";
 }
+
+/** fill("Only {n} left!", { n: 2 }) → "Only 2 left!" */
+export function fill(text: string, values: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
+}
