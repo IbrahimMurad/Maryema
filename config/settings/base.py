@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "maryema.users",
     "maryema.catalog",
     "maryema.store",
+    "maryema.orders",
 ]
 
 MIDDLEWARE = [
