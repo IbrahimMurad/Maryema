@@ -1,0 +1,41 @@
+.row {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+.track {
+  width: 48px;
+  height: 28px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--line-strong);
+  display: flex;
+  justify-content: flex-start;
+  padding: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.track[data-on] {
+  background: var(--ink);
+  justify-content: flex-end;
+}
+
+.knob {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}

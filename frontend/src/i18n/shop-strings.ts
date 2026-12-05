@@ -139,6 +139,9 @@ export const ar = {
   loadMore: "اعرضي أكتر",
   bagChanged: "فيه قطع اتغيرت أو خلصت من وقت ما ضفتيها، راجعي الشنطة.",
   unavailable: "مش متاحة دلوقتي",
+  all: "الكل",
+  emptyListTitle: "لسه مفيش قطع هنا",
+  emptyListSub: "ارجعيلنا قريب، أو تصفحي الجديد",
 };
 
 export type Strings = Record<keyof typeof ar, string>;
@@ -281,4 +284,7 @@ export const en: Strings = {
   loadMore: "Show more",
   bagChanged: "Some pieces changed or sold out since you added them. Check your bag.",
   unavailable: "Not available right now",
+  all: "All",
+  emptyListTitle: "Nothing here yet",
+  emptyListSub: "Check back soon, or browse new in",
 };
