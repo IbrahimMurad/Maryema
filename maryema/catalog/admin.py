@@ -1,5 +1,7 @@
 """Django's admin is the superuser's fallback; the owner uses the React admin."""
 
+from typing import Any
+
 from django.contrib import admin
 
 from .models import Attribute
@@ -14,7 +16,7 @@ from .models import Variant
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ("name_ar", "name_en", "parent", "depth", "position")
+    list_display = ("name_ar", "name_en", "parent", "size_guide", "position")
     list_select_related = ("parent",)
     readonly_fields = ("path", "depth")
     search_fields = ("name_ar", "name_en")
@@ -49,6 +51,12 @@ class ProductAdmin(admin.ModelAdmin):
     readonly_fields = ("published_at",)
     inlines = (VariantInline, ProductImageInline)
 
+    def save_related(
+        self, request: Any, form: Any, formsets: Any, change: bool
+    ) -> None:
+        super().save_related(request, form, formsets, change)
+        form.instance.refresh_search_text()  # the variants' colours just changed
+
 
 @admin.register(Color)
 class ColorAdmin(admin.ModelAdmin):
@@ -58,7 +66,7 @@ class ColorAdmin(admin.ModelAdmin):
 
 @admin.register(Size)
 class SizeAdmin(admin.ModelAdmin):
-    list_display = ("name_ar", "name_en", "position")
+    list_display = ("name_ar", "name_en", "group", "position")
     search_fields = ("name_ar", "name_en")
 
 

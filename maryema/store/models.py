@@ -37,6 +37,21 @@ class StoreSettings(TimeStampedModel):
     map_url = models.URLField(_("map link"), max_length=500, blank=True)
     hours_ar = models.CharField(_("Arabic opening hours"), max_length=120, blank=True)
     hours_en = models.CharField(_("English opening hours"), max_length=120, blank=True)
+    delivery_ar = models.TextField(_("Arabic delivery note"), blank=True)
+    delivery_en = models.TextField(_("English delivery note"), blank=True)
+    exchange_ar = models.TextField(_("Arabic exchange policy"), blank=True)
+    exchange_en = models.TextField(_("English exchange policy"), blank=True)
+    greeting_ar = models.CharField(
+        _("Arabic order greeting"),
+        max_length=120,
+        default="السلام عليكم، حابة أطلب:",
+        help_text=_("The first line of every WhatsApp order."),
+    )
+    greeting_en = models.CharField(
+        _("English order greeting"),
+        max_length=120,
+        default="Hello, I'd like to order:",
+    )
 
     class Meta:
         verbose_name = verbose_name_plural = _("store settings")
@@ -71,6 +86,26 @@ class StoreSettings(TimeStampedModel):
     @property
     def name(self) -> str:
         return localized(self, "name")
+
+    @property
+    def address(self) -> str:
+        return localized(self, "address")
+
+    @property
+    def hours(self) -> str:
+        return localized(self, "hours")
+
+    @property
+    def delivery(self) -> str:
+        return localized(self, "delivery")
+
+    @property
+    def exchange(self) -> str:
+        return localized(self, "exchange")
+
+    @property
+    def greeting(self) -> str:
+        return localized(self, "greeting")
 
     @property
     def whatsapp_url(self) -> str:

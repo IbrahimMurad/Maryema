@@ -8,7 +8,12 @@ from django.http import HttpRequest
 from ninja import NinjaAPI
 from ninja import Schema
 
+from maryema.catalog.api.public import router as catalog_router
+from maryema.store.api.public import router as store_router
+
 api = NinjaAPI(title="Maryema API", version="1.0.0")
+api.add_router("/catalog/", catalog_router)
+api.add_router("/store/", store_router)
 
 
 class HealthOut(Schema):

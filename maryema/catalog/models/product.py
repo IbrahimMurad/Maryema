@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import datetime
+from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 from typing import Any
@@ -19,11 +21,27 @@ from maryema.core.text import unique_slug
 if TYPE_CHECKING:
     from .attribute import AttributeValue
     from .category import Category
+    from .color import Color
+    from .image import ProductImage
+    from .size import Size
+
+# "New in" = first published within this many days.
+NEW_FOR_DAYS = 30
+
+
+def new_since() -> datetime:
+    return timezone.now() - timedelta(days=NEW_FOR_DAYS)
 
 
 class ProductQuerySet(models.QuerySet["Product"]):
     def published(self) -> ProductQuerySet:
         return self.filter(status=Product.Status.PUBLISHED)
+
+    def new(self) -> ProductQuerySet:
+        return self.filter(published_at__gte=new_since())
+
+    def on_sale(self) -> ProductQuerySet:
+        return self.filter(sale_price__isnull=False)
 
     def in_category(self, category: Category) -> ProductQuerySet:
         """Products in the category or any category under it."""
@@ -50,6 +68,8 @@ class Product(TimeStampedModel):
     name_en = models.CharField(_("English name"), max_length=120, blank=True)
     description_ar = models.TextField(_("Arabic description"), blank=True)
     description_en = models.TextField(_("English description"), blank=True)
+    care_ar = models.TextField(_("Arabic fabric and care"), blank=True)
+    care_en = models.TextField(_("English fabric and care"), blank=True)
     slug = models.SlugField(max_length=140, unique=True, allow_unicode=True, blank=True)
     price = models.DecimalField(_("price"), max_digits=10, decimal_places=2)
     sale_price = models.DecimalField(
@@ -97,10 +117,32 @@ class Product(TimeStampedModel):
     def save(self, *args: Any, **kwargs: Any) -> None:
         if not self.slug:
             self.slug = unique_slug(self, self.name_ar, max_length=140)
-        self.search_text = normalize_search(f"{self.name_ar} {self.name_en}")
+        self.search_text = self.build_search_text()
         if self.status == self.Status.PUBLISHED and self.published_at is None:
             self.published_at = timezone.now()  # first publish only: "New arrivals"
         super().save(*args, **kwargs)
+
+    def build_search_text(self) -> str:
+        """Names, the category and its parent, and every colour on sale.
+
+        So "عباية موف" finds a mauve abaya. Colours live on the variants: after
+        changing those, call refresh_search_text().
+        """
+        words = [self.name_ar, self.name_en]
+        category: Category | None = self.category
+        while category is not None:
+            words += [category.name_ar, category.name_en]
+            category = category.parent
+        if self.pk is not None:
+            colors = self.variants.values_list("color__name_ar", "color__name_en")
+            words += [name for pair in colors.distinct() for name in pair]
+        return normalize_search(" ".join(words))
+
+    def refresh_search_text(self) -> None:
+        self.search_text = self.build_search_text()
+        type(self)._default_manager.filter(pk=self.pk).update(
+            search_text=self.search_text
+        )
 
     @property
     def name(self) -> str:
@@ -111,9 +153,40 @@ class Product(TimeStampedModel):
         return localized(self, "description")
 
     @property
+    def care(self) -> str:
+        return localized(self, "care")
+
+    @property
     def is_on_sale(self) -> bool:
         return self.sale_price is not None
 
     @property
     def current_price(self) -> Decimal:
         return self.sale_price if self.sale_price is not None else self.price
+
+    @property
+    def is_new(self) -> bool:
+        return self.published_at is not None and self.published_at >= new_since()
+
+    # The helpers below read self.variants / self.images through .all(), so a
+    # list prefetched by the selectors is reused instead of queried again.
+
+    @property
+    def cover(self) -> ProductImage | None:
+        images = self.images.all()
+        return images[0] if images else None
+
+    @property
+    def is_sold_out(self) -> bool:
+        return not any(variant.stock > 0 for variant in self.variants.all())
+
+    def color_options(self) -> list[Color]:
+        """Each colour once, in the order its first variant was added."""
+        colors: dict[int, Color] = {}
+        for variant in self.variants.all():
+            colors.setdefault(variant.color_id, variant.color)
+        return list(colors.values())
+
+    def size_options(self) -> list[Size]:
+        sizes = {variant.size_id: variant.size for variant in self.variants.all()}
+        return sorted(sizes.values(), key=lambda size: (size.position, size.pk))

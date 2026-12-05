@@ -38,6 +38,16 @@ class Category(TimeStampedModel):
     `path` ("/1/4/") and `depth` are derived from the parent on every save.
     """
 
+    class SizeGuide(models.TextChoices):
+        """Which size-guide table the product page offers; set on top-level ones."""
+
+        NONE = "", _("No size guide")
+        ONE = "one", _("One size (hijabs)")
+        FREE = "free", _("Free size (prayer wear)")
+        LENGTH = "length", _("Lengths (abayas)")
+        KHIMAR = "khimar", _("Khimar lengths")
+        DRESS = "dress", _("Dress sizes")
+
     parent = models.ForeignKey(
         "self",
         on_delete=models.PROTECT,
@@ -50,6 +60,9 @@ class Category(TimeStampedModel):
     name_en = models.CharField(_("English name"), max_length=64, blank=True)
     slug = models.SlugField(max_length=80, unique=True, allow_unicode=True, blank=True)
     image = models.ImageField(upload_to=category_image_path, blank=True)
+    size_guide = models.CharField(
+        _("size guide"), max_length=8, choices=SizeGuide.choices, blank=True
+    )
     position = models.PositiveSmallIntegerField(default=0)
     path = models.CharField(max_length=255, editable=False, db_index=True)
     depth = models.PositiveSmallIntegerField(default=0, editable=False)

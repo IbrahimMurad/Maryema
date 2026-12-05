@@ -1,15 +1,22 @@
+from datetime import timedelta
 from decimal import Decimal
 
 import pytest
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.db.models import ProtectedError
+from django.utils import timezone
 from django.utils import translation
 
 from maryema.catalog.models import Product
+from maryema.catalog.models.product import NEW_FOR_DAYS
 
 from .factories import CategoryFactory
+from .factories import ColorFactory
 from .factories import ProductFactory
+from .factories import ProductImageFactory
+from .factories import SizeFactory
+from .factories import VariantFactory
 
 pytestmark = pytest.mark.django_db
 
@@ -104,3 +111,55 @@ def test_category_in_use_cannot_be_deleted() -> None:
 
     with pytest.raises(ProtectedError):
         product.category.delete()
+
+
+def test_search_text_covers_category_and_colours() -> None:
+    abayas = CategoryFactory(name_ar="عبايات", name_en="Abayas")
+    product = ProductFactory(category=CategoryFactory(parent=abayas), name_ar="كريب")
+    VariantFactory(product=product, color=ColorFactory(name_ar="موف", name_en="Mauve"))
+
+    assert not Product.objects.search("موف").exists()  # colours need a refresh
+    product.refresh_search_text()
+
+    assert list(Product.objects.search("عبايات كريب")) == [product]
+    assert list(Product.objects.search("mauve")) == [product]
+
+
+def test_new_means_published_recently() -> None:
+    fresh = ProductFactory(status=Product.Status.PUBLISHED)
+    old = ProductFactory(status=Product.Status.PUBLISHED)
+    Product.objects.filter(pk=old.pk).update(
+        published_at=timezone.now() - timedelta(days=NEW_FOR_DAYS + 1)
+    )
+    old.refresh_from_db()
+
+    assert fresh.is_new
+    assert not old.is_new
+    assert not ProductFactory().is_new  # never published
+    assert list(Product.objects.new()) == [fresh]
+
+
+def test_options_come_from_variants() -> None:
+    product = ProductFactory()
+    large, small = SizeFactory(position=2), SizeFactory(position=1)
+    navy, rose = ColorFactory(), ColorFactory()
+    VariantFactory(product=product, color=navy, size=large, stock=0)
+    VariantFactory(product=product, color=rose, size=small, stock=0)
+    VariantFactory(product=product, color=navy, size=small, stock=0)
+
+    assert product.color_options() == [navy, rose]  # order added
+    assert product.size_options() == [small, large]  # size position
+    assert product.is_sold_out
+
+    product.variants.filter(color=rose).update(stock=1)
+    assert not product.is_sold_out
+
+
+def test_cover_is_the_first_photo() -> None:
+    product = ProductFactory()
+    assert product.cover is None
+
+    second = ProductImageFactory(product=product, position=2)
+    first = ProductImageFactory(product=product, position=1)
+
+    assert product.cover == first != second
