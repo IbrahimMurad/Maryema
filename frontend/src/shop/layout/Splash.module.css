@@ -1,0 +1,66 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--cream);
+  animation: mry-fade 0.4s ease;
+}
+
+.logo {
+  animation: mry-bob 2.4s ease-in-out infinite;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.ar {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.en {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+  animation: mry-dot 1.2s ease-in-out infinite;
+}
+
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+
+.tagline {
+  position: absolute;
+  bottom: calc(44px + var(--safe-bottom));
+  font-size: 15px;
+  color: var(--muted);
+}

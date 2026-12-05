@@ -1,0 +1,30 @@
+/* Bloom palette and type: every colour the design uses, named once. */
+:root {
+  --cream: #fbf8ef; /* page */
+  --ink: #453f3d; /* text, primary buttons */
+  --white: #ffffff;
+  --line: #ece1cc; /* borders, dividers */
+  --line-strong: #dccfb8; /* chip borders, switch track */
+  --sand: #f7ebd3; /* photo backdrop, soft panels */
+  --sand-deep: #f2e6cf; /* skeleton */
+  --butter: #f7e3bd; /* hero, highlights */
+  --blush: #edcfc5;
+  --hover: #fbf3e4;
+  --plum: #7d4f6e; /* links, kicker, focus ring */
+  --mauve: #a9799a;
+  --coral: #d08478; /* accent dots, active tab bar */
+  --brick: #9e4f43; /* sale price, badges, errors */
+  --muted: #6a615d; /* secondary text */
+  --body: #5e5552; /* long text */
+  --faint: #8c827d; /* placeholders, sold out */
+  --error-bg: #f8e3df;
+  --error-ink: #7a3a30;
+  --scrim: rgba(69, 63, 61, 0.45);
+  --ring: rgba(169, 121, 154, 0.28);
+
+  --font: "El Messiri", serif;
+  --page-max: 1080px; /* content column on wide screens */
+  --header-h: 60px;
+  --tabbar-h: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}

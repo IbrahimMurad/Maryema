@@ -1,0 +1,44 @@
+.region {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  z-index: 50;
+  max-width: 480px;
+  margin: 0 auto;
+  margin-bottom: var(--safe-bottom);
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding-inline: 16px 6px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 15px;
+  box-shadow: 0 10px 30px rgba(69, 63, 61, 0.3);
+  animation: mry-rise 0.3s ease;
+}
+
+.text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 12px;
+}
+
+.action {
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--butter);
+  font-size: 15px;
+  font-weight: 700;
+}

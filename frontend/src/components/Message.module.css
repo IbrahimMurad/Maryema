@@ -1,0 +1,36 @@
+.message {
+  padding: 48px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  animation: mry-rise 0.3s ease;
+}
+
+.badge {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--brick);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sway {
+  display: inline-flex;
+  animation: mry-sway 2.6s ease-in-out infinite;
+}
+
+.title {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.sub {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}

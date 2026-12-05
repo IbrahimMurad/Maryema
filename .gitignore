@@ -16,3 +16,6 @@ node_modules/
 .envs/.production/
 .envs/.local/*.secrets
 .claude/settings.local.json
+
+# Frontend build output
+frontend/dist/

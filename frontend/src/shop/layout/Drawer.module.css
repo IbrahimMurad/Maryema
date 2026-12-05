@@ -1,0 +1,152 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: var(--scrim);
+  animation: mry-fade 0.25s ease;
+  cursor: pointer;
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: min(300px, 86vw);
+  background: var(--cream);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 12px 20px calc(24px + var(--safe-bottom));
+}
+
+[dir="rtl"] .drawer { animation: mry-from-r 0.28s ease-out; }
+[dir="ltr"] .drawer { animation: mry-from-l 0.28s ease-out; }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.iconButton {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--sand);
+}
+
+.switch button {
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.info {
+  border-bottom: 1px solid var(--line);
+}
+
+.info .row {
+  border-bottom: 0;
+}
+
+.body {
+  margin: 0 4px 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--body);
+  white-space: pre-line;
+  animation: mry-fade 0.25s ease;
+}
+
+.social {
+  display: flex;
+  gap: 4px;
+}
+
+.socialLink {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--sand);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

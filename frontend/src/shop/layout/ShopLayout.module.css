@@ -1,0 +1,9 @@
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Room for what is fixed to the bottom of the screen. */
+.app[data-bottom="nav"] { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom)); }
+.app[data-bottom="cta"] { padding-bottom: calc(80px + var(--safe-bottom)); }

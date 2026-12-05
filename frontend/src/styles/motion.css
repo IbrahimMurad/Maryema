@@ -1,0 +1,45 @@
+/* Bloom motion and interaction states, as in the prototype's motion.css. */
+@keyframes mry-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes mry-dot { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes mry-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mry-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes mry-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes mry-from-r { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes mry-from-l { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+/* Two identical keyframes: switching between them restarts the animation. */
+@keyframes mry-pop-a { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+@keyframes mry-pop-b { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+@keyframes mry-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes mry-shake-b { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes mry-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@keyframes mry-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes mry-spin { to { transform: rotate(360deg); } }
+
+.mry-press {
+  transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+.mry-press:hover { opacity: 0.88; }
+.mry-press:active { transform: scale(0.96); }
+.mry-press:disabled { cursor: not-allowed; opacity: 0.45; }
+.mry-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.mry-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(69, 63, 61, 0.12); }
+.mry-row { transition: background-color 0.15s ease; cursor: pointer; }
+.mry-row:hover { background-color: var(--hover) !important; }
+.mry-link { cursor: pointer; }
+.mry-link:hover { text-decoration: underline; }
+.mry-scroll { scrollbar-width: none; }
+.mry-scroll::-webkit-scrollbar { display: none; }
+.mry-skel {
+  background: linear-gradient(90deg, var(--sand-deep) 25%, var(--hover) 50%, var(--sand-deep) 75%);
+  background-size: 240% 100%;
+  animation: mry-shimmer 1.3s linear infinite;
+}
+.mry-flip { display: inline-flex; }
+.mry-rot { transition: transform 0.2s ease; }
+[dir="rtl"] .mry-flip { transform: scaleX(-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
