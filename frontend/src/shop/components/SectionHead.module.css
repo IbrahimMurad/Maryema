@@ -1,0 +1,18 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.head h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.all {
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--plum);
+  text-decoration: none;
+}

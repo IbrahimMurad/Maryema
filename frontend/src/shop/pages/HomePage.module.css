@@ -1,0 +1,254 @@
+.page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  animation: mry-fade 0.3s ease;
+}
+
+/* Hero: the season's message beside the drawn model in a coral khimar. */
+.hero {
+  position: relative;
+  min-height: 212px;
+  border-radius: 24px;
+  background: var(--butter);
+  overflow: hidden;
+  display: flex;
+}
+
+.heroText {
+  flex: 1;
+  padding: 20px;
+  padding-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.kicker {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--plum);
+}
+
+.heroTitle {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.heroSub {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.heroCta {
+  margin-top: 6px;
+  align-self: flex-start;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.heroArt {
+  width: 128px;
+  flex: none;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.heroSun {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--blush);
+  top: 22px;
+  inset-inline-end: -34px;
+}
+
+.heroFigure {
+  position: relative;
+  width: 112px;
+  height: 196px;
+}
+
+@media (min-width: 640px) {
+  .hero { min-height: 280px; }
+  .heroText { padding: 32px; gap: 10px; }
+  .heroTitle { font-size: 34px; }
+  .heroSub { font-size: 16px; }
+  .heroArt { width: 220px; }
+  .heroSun { width: 230px; height: 230px; inset-inline-end: -40px; }
+  .heroFigure { width: 150px; height: 262px; }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitle {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* Category tiles: a sideways row of drawn models. */
+.tiles {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 0 16px 2px;
+}
+
+.tile {
+  flex: none;
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tileArt {
+  display: block;
+  width: 84px;
+  height: 96px;
+  border-radius: 18px;
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.tileArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.tileName {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* How ordering works: three numbered steps. */
+.how {
+  border-radius: 22px;
+  background: var(--sand);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.howHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.howHead h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.howIcon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.stepNo {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 12px;
+  text-align: center;
+}
+
+.footerBrand {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.footerNote {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.social {
+  display: flex;
+  gap: 4px;
+}
+
+.socialLink {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rights {
+  font-size: 12px;
+  color: var(--muted);
+}

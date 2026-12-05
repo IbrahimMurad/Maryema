@@ -91,10 +91,11 @@ def load_demo() -> int:
         top = Category(name_ar=ar, name_en=en, size_guide=guide, position=i)
         kind, hijab, outfit, trim, view = tile
         look = Look(kind, hijab, outfit, "#D9AE8E", trim)
+        # Drawn for the home page's 84×96 tile; the categories page fits it whole.
         svg = (
-            close_up(look, view, width=456, height=400, top=0)
+            close_up(look, view, width=420, height=480, top=0)
             if view
-            else portrait(look, width=456, height=400, top=12)
+            else portrait(look, width=420, height=480, top=20)
         )
         top.image.save(f"{key}.svg", _svg(f"{key}.svg", svg), save=False)
         top.save()
