@@ -8,10 +8,9 @@ from ninja import Status
 from ninja import UploadedFile
 
 from maryema.catalog import admin_selectors
-from maryema.catalog import services
 from maryema.catalog.models import Product
+from maryema.catalog.services import products as services
 
-from .product_schemas import InvalidOut
 from .product_schemas import ListQuery
 from .product_schemas import ProductEditOut
 from .product_schemas import ProductIn
@@ -20,6 +19,7 @@ from .product_schemas import RejectedOut
 from .product_schemas import StatusChangeIn
 from .product_schemas import StatusOut
 from .product_schemas import UploadOut
+from .schemas import InvalidOut
 
 router = Router()
 

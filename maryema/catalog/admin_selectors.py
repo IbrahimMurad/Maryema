@@ -213,14 +213,14 @@ def product_list(
     )
 
 
+def _with_product_count(categories: QuerySet[Category]) -> QuerySet[Category]:
+    return categories.annotate(product_count=Count("products"))
+
+
 def categories() -> list[Category]:
     """Every category, each top-level one followed by its sub-categories,
     with product_count: products filed directly under it."""
-    rows = list(
-        Category.objects.annotate(product_count=Count("products")).order_by(
-            "position", "id"
-        )
-    )
+    rows = list(_with_product_count(Category.objects.order_by("position", "id")))
     children: dict[int | None, list[Category]] = {}
     for row in rows:
         children.setdefault(row.parent_id, []).append(row)
@@ -229,6 +229,11 @@ def categories() -> list[Category]:
         for top in children.get(None, [])
         for row in [top, *children.get(top.pk, [])]
     ]
+
+
+def category(pk: int) -> Category:
+    """One category, with product_count as categories() gives it. Raises Http404."""
+    return get_object_or_404(_with_product_count(Category.objects.all()), pk=pk)
 
 
 def product_for_editor(pk: int) -> Product:

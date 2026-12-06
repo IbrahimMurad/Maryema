@@ -161,11 +161,6 @@ class ProductEditOut(Schema):
         ]
 
 
-class InvalidOut(Schema):
-    detail: str
-    errors: dict[str, str]  # field → required, not_below_price, unknown…
-
-
 class UploadOut(Schema):
     id: int
     url: str

@@ -2,6 +2,7 @@
 export { AdminLayout } from "./layout/AdminLayout";
 export { AdminRoot } from "./layout/AdminRoot";
 export { AdminNotFound } from "./pages/AdminNotFound";
+export { CategoriesPage } from "./pages/categories/CategoriesPage";
 export { DashboardPage } from "./pages/dashboard/DashboardPage";
 export { EditorPage } from "./pages/editor/EditorPage";
 export { LoginPage } from "./pages/LoginPage";

@@ -20,3 +20,10 @@ class ProductRefOut(Schema):
 
 class RecentOut(ProductRefOut):
     updated_at: datetime
+
+
+class InvalidOut(Schema):
+    """A form the server turned down: field → code (required, duplicate…)."""
+
+    detail: str
+    errors: dict[str, str]

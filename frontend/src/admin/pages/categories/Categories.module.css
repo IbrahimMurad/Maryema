@@ -1,0 +1,226 @@
+.page {
+  gap: 16px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* A section and its sub-categories */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  animation: mry-rise 0.3s ease;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.thumb {
+  width: 48px;
+  height: 56px;
+  flex: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.names {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.names span:first-child {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.names span[lang],
+.subName span[lang] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--sand);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.addSub {
+  height: 40px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.subs {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px 10px;
+  padding-inline-start: 76px;
+  display: flex;
+  flex-direction: column;
+}
+
+.subs li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  border-top: 1px solid #f1e7d6;
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: 12px;
+  animation: mry-rise 0.25s ease;
+}
+
+.subName {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.subName span:first-child {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.subCount {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.noSubs {
+  margin: 0;
+  padding: 0 16px 14px;
+  padding-inline-start: 76px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.note,
+.lock,
+.levels {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.6;
+}
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* The dialog's "where it goes" */
+.places {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.places legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.place[data-on] {
+  border-color: var(--ink);
+  background: var(--cream);
+  font-weight: 700;
+}
+
+.place[data-off] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.place input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.lock {
+  font-size: 13px;
+  color: var(--plum);
+}
+
+.levels {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sand);
+  font-size: 13px;
+  color: var(--body);
+}
+
+@media (max-width: 560px) {
+  .subs,
+  .noSubs {
+    padding-inline-start: 16px;
+  }
+}

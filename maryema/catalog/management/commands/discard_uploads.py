@@ -7,7 +7,7 @@ from typing import Any
 
 from django.core.management.base import BaseCommand
 
-from maryema.catalog.services import discard_stale_uploads
+from maryema.catalog.services.products import discard_stale_uploads
 
 
 class Command(BaseCommand):

@@ -20,3 +20,20 @@ export function ago(iso: string, now = new Date()): string {
   if (days === 2) return "من يومين";
   return `من ${days} ${days <= 10 ? "أيام" : "يوم"}`;
 }
+
+const DIACRITICS = /[ً-ْٰـ]/g; // harakat, superscript alef, tatweel
+
+/** One form for every spelling, as the server compares names:
+ *  "فُستان" = "فستان", أ/إ/آ = ا, ة = ه, ى = ي, ٣٨ = 38, any case or spacing. */
+export function fold(text: string): string {
+  return text
+    .replace(DIACRITICS, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16))
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .join(" ");
+}

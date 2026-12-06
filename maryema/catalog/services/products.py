@@ -1,4 +1,4 @@
-"""Changes the owner makes to the catalog. Reads live in the selectors."""
+"""Products: the status buttons, the editor and its photo uploads."""
 
 from __future__ import annotations
 
@@ -17,17 +17,17 @@ from django.db.models import QuerySet
 from django.utils import timezone
 from PIL import Image as PILImage
 
-from .admin_selectors import gaps_of
-from .admin_selectors import with_totals
-from .models import AttributeValue
-from .models import Category
-from .models import Color
-from .models import Product
-from .models import ProductImage
-from .models import Size
-from .models import Variant
-from .rules import MAX_IMAGES
-from .rules import publish_gaps
+from ..admin_selectors import gaps_of
+from ..admin_selectors import with_totals
+from ..models import AttributeValue
+from ..models import Category
+from ..models import Color
+from ..models import Product
+from ..models import ProductImage
+from ..models import Size
+from ..models import Variant
+from ..rules import MAX_IMAGES
+from ..rules import publish_gaps
 
 
 @dataclass(frozen=True)

@@ -10,7 +10,7 @@ from PIL import Image
 from maryema.catalog.models import Product
 from maryema.catalog.models import ProductImage
 from maryema.catalog.models import Variant
-from maryema.catalog.services import discard_stale_uploads
+from maryema.catalog.services.products import discard_stale_uploads
 from maryema.catalog.tests.factories import AttributeValueFactory
 from maryema.catalog.tests.factories import CategoryFactory
 from maryema.catalog.tests.factories import ColorFactory
