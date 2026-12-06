@@ -22,11 +22,21 @@ LABELS = {
     "ar": {
         "subtotal": "المجموع",
         "ask": "ممكن تأكدولي المتاح ومعاد التوصيل؟",
+        "name": "الاسم",
+        "phone": "رقم الموبايل",
+        "governorate": "المحافظة",
+        "address": "العنوان بالتفصيل",
+        "note": "ملاحظات",
         "reference": "رقم الطلب",
     },
     "en": {
         "subtotal": "Subtotal",
         "ask": "Can you confirm availability and delivery time?",
+        "name": "Name",
+        "phone": "Mobile number",
+        "governorate": "Governorate",
+        "address": "Full address",
+        "note": "Notes",
         "reference": "Order number",
     },
 }
@@ -36,6 +46,17 @@ LABELS = {
 class OrderLine:
     variant_id: int
     qty: int
+
+
+@dataclass(frozen=True)
+class Customer:
+    """Delivery details from checkout; the governorate as the shopper read it."""
+
+    name: str
+    phone: str
+    governorate: str
+    address: str
+    note: str = ""
 
 
 @dataclass(frozen=True)
@@ -78,7 +99,23 @@ def _merged(lines: list[OrderLine]) -> dict[int, int]:
     return qty
 
 
-def whatsapp_order(lines: list[OrderLine]) -> WhatsAppOrder:
+def _details(customer: Customer | None, labels: dict[str, str]) -> list[str]:
+    """Who to deliver to; a quick order from a product page asks instead."""
+    if customer is None:
+        return [labels["ask"]]
+    rows = [
+        ("name", customer.name),
+        ("phone", customer.phone),
+        ("governorate", customer.governorate),
+        ("address", customer.address),
+        ("note", customer.note),
+    ]
+    return [f"{labels[key]}: {value}" for key, value in rows if value]
+
+
+def whatsapp_order(
+    lines: list[OrderLine], customer: Customer | None = None
+) -> WhatsAppOrder:
     """The message for these pieces, in the active language.
 
     Raises PiecesUnavailableError when a piece was unpublished or has fewer pieces
@@ -119,7 +156,7 @@ def whatsapp_order(lines: list[OrderLine]) -> WhatsAppOrder:
             *rows,
             f"{labels['subtotal']}: {money(total, language)}",
             "",
-            labels["ask"],
+            *_details(customer, labels),
             f"{labels['reference']}: {reference}",
         ]
     )

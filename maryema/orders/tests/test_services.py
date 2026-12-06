@@ -11,6 +11,7 @@ from maryema.catalog.tests.factories import ProductFactory
 from maryema.catalog.tests.factories import SizeFactory
 from maryema.catalog.tests.factories import VariantFactory
 from maryema.orders import services
+from maryema.orders.services import Customer
 from maryema.orders.services import OrderLine
 from maryema.orders.services import PiecesUnavailableError
 from maryema.orders.services import Shortage
@@ -87,3 +88,17 @@ def test_references_are_short_and_readable() -> None:
     assert len(reference) == 7
     assert reference.startswith("M-")
     assert set(reference[2:]) <= set(services.REFERENCE_ALPHABET)
+
+
+def test_checkout_message_has_the_delivery_details(hijab: Variant) -> None:
+    customer = Customer("مريم", "01001234567", "الجيزة", "شارع الهرم، عمارة 5")
+
+    order = services.whatsapp_order([OrderLine(hijab.pk, 1)], customer)
+
+    assert order.text.split("\n\n")[1].splitlines() == [
+        "الاسم: مريم",
+        "رقم الموبايل: 01001234567",
+        "المحافظة: الجيزة",
+        "العنوان بالتفصيل: شارع الهرم، عمارة 5",  # no note: no line
+        f"رقم الطلب: {order.reference}",
+    ]
