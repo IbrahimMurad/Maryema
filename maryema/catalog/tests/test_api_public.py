@@ -50,7 +50,7 @@ def test_categories(client: Client, abaya: Product) -> None:
 
     assert body == [
         {
-            "id": abaya.category.parent_id,
+            "id": abaya.section.pk,
             "slug": "عبايات",
             "name": "عبايات",
             "count": 1,

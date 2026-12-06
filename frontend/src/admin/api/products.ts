@@ -5,7 +5,7 @@ import { DASHBOARD_KEY } from "./dashboard";
 import type { ProductRef, Status } from "./types";
 
 export type ProductRow = ProductRef & {
-  category: { id: number; name: string; parent: string | null };
+  category: { id: number; name: string; parent: string | null } | null; // a draft may have none
   price: number;
   sale_price: number | null;
   variant_count: number;

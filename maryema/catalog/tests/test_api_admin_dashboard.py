@@ -33,15 +33,19 @@ def ready(status: str = PUBLISHED, stock: int = 10, **fields: Any) -> Product:
 
 
 def test_publish_gaps_names_each_missing_field() -> None:
-    assert publish_gaps(name_en=" ", price=Decimal(0), images=0, colors=0, sizes=0) == [
+    none = {"images": 0, "colors": 0, "sizes": 0}
+    assert publish_gaps(name_en=" ", category=False, price=Decimal(0), **none) == [
         "name_en",
+        "category",
         "price",
         "images",
         "colors",
         "sizes",
     ]
     complete = {"images": 1, "colors": 1, "sizes": 1}
-    assert publish_gaps(name_en="Dress", price=Decimal(1), **complete) == []
+    assert (
+        publish_gaps(name_en="Dress", category=True, price=Decimal(1), **complete) == []
+    )
 
 
 @pytest.mark.django_db

@@ -21,6 +21,7 @@ const row: ProductRow = {
 describe("product rows", () => {
   it("names the category under its parent", () => {
     expect(categoryLabel(row)).toBe("عبايات · كاجوال");
+    expect(categoryLabel({ ...row, category: null })).toBe("بدون قسم");
   });
 
   it("describes stock", () => {

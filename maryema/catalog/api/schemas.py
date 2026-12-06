@@ -98,11 +98,11 @@ class ProductDetailOut(ProductCardOut):
 
     @staticmethod
     def resolve_section(obj: Product) -> Category:
-        return obj.category.parent or obj.category
+        return obj.section
 
     @staticmethod
     def resolve_size_guide(obj: Product) -> str:
-        return (obj.category.parent or obj.category).size_guide
+        return obj.section.size_guide
 
     @staticmethod
     def resolve_sizes(obj: Product) -> list:

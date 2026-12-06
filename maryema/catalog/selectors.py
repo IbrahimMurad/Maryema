@@ -221,7 +221,7 @@ def related_products(slug: str, limit: int = 4) -> list[Product]:
     product = get_object_or_404(
         Product.objects.published().select_related("category__parent"), slug=slug
     )
-    section = product.category.parent or product.category
+    section = product.section
     newest = Product.objects.published().order_by("-published_at", "-id")
     related = list(
         _with_card_data(newest.in_category(section).exclude(pk=product.pk))[:limit]

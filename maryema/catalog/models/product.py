@@ -61,8 +61,13 @@ class Product(TimeStampedModel):
         PUBLISHED = "published", _("Published")
         ARCHIVED = "archived", _("Archived")
 
+    # A draft may wait for its category; a published product always has one.
     category = models.ForeignKey(
-        "Category", on_delete=models.PROTECT, related_name="products"
+        "Category",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="products",
     )
     name_ar = models.CharField(_("Arabic name"), max_length=120)
     name_en = models.CharField(_("English name"), max_length=120, blank=True)
@@ -97,6 +102,10 @@ class Product(TimeStampedModel):
                 condition=Q(sale_price__isnull=True)
                 | Q(sale_price__gte=0, sale_price__lt=F("price")),
                 name="product_sale_below_price",
+            ),
+            models.CheckConstraint(
+                condition=Q(category__isnull=False) | ~Q(status="published"),
+                name="product_published_has_category",
             ),
         ]
 
@@ -155,6 +164,14 @@ class Product(TimeStampedModel):
     @property
     def care(self) -> str:
         return localized(self, "care")
+
+    @property
+    def section(self) -> Category:
+        """The top-level category it is filed under. Published products always
+        have a category (a constraint says so), so the storefront can rely on it."""
+        if self.category is None:
+            raise ValueError(f"Product {self.pk} has no category yet.")
+        return self.category.parent or self.category
 
     @property
     def is_on_sale(self) -> bool:

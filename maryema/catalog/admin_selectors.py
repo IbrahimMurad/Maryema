@@ -15,15 +15,21 @@ from django.db.models import Count
 from django.db.models import IntegerField
 from django.db.models import Model
 from django.db.models import OuterRef
+from django.db.models import Prefetch
 from django.db.models import Q
 from django.db.models import QuerySet
 from django.db.models import Subquery
 from django.db.models import Sum
 from django.db.models.functions import Coalesce
+from django.shortcuts import get_object_or_404
 
+from .models import Attribute
+from .models import AttributeValue
 from .models import Category
+from .models import Color
 from .models import Product
 from .models import ProductImage
+from .models import Size
 from .models import Variant
 from .rules import LOW_STOCK
 from .rules import publish_gaps
@@ -57,6 +63,7 @@ def gaps_of(product: Product) -> list[str]:
     """publish_gaps for a product from with_totals()."""
     return publish_gaps(
         name_en=product.name_en,
+        category=product.category_id is not None,
         price=product.price,
         images=product.image_count,  # type: ignore[attr-defined]
         colors=product.color_count,  # type: ignore[attr-defined]
@@ -222,3 +229,35 @@ def categories() -> list[Category]:
         for top in children.get(None, [])
         for row in [top, *children.get(top.pk, [])]
     ]
+
+
+def product_for_editor(pk: int) -> Product:
+    """One product with everything the editor shows. Raises Http404."""
+    return get_object_or_404(
+        Product.objects.prefetch_related(
+            "images",
+            "attribute_values",
+            Prefetch("variants", Variant.objects.order_by("pk")),
+        ),
+        pk=pk,
+    )
+
+
+def colors() -> QuerySet[Color]:
+    """With product_count: products offering the colour."""
+    return Color.objects.annotate(
+        product_count=Count("variants__product", distinct=True)
+    )
+
+
+def sizes() -> QuerySet[Size]:
+    """In size order, with product_count."""
+    return Size.objects.annotate(
+        product_count=Count("variants__product", distinct=True)
+    )
+
+
+def attributes() -> QuerySet[Attribute]:
+    """Each with its values (product_count on each value)."""
+    values = AttributeValue.objects.annotate(product_count=Count("products"))
+    return Attribute.objects.prefetch_related(Prefetch("values", values))

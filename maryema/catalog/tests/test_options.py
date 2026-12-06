@@ -1,5 +1,7 @@
 """Variants, photos, colors, sizes and attributes."""
 
+import re
+
 import pytest
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
@@ -65,11 +67,13 @@ def test_hex_format() -> None:
 def test_photo_path_and_alt_text() -> None:
     photo = ProductImageFactory(product__name_ar="فستان", product__name_en="Dress")
 
-    assert photo.image.name.startswith(f"products/{photo.product_id}/")
-    assert photo.image.name.endswith(".jpg")
+    # Named before a product may exist: no product id in the path.
+    assert re.fullmatch(r"products/[0-9a-f]{32}\.jpg", photo.image.name)
     assert str(photo) == "فستان"
 
     photo.color = ColorFactory(name_ar="وردي", name_en="Rose")
+    photo.alt_text = "فستان وردي على مانيكان"
+    assert photo.alt == "فستان وردي على مانيكان"  # the owner's words, in Arabic
     with translation.override("en"):
         assert photo.alt == "Dress · Rose"
 

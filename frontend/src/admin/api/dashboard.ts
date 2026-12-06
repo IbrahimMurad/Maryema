@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { adminApi } from "./client";
 import type { ProductRef } from "./types";
 
-export type PublishGap = "name_en" | "price" | "images" | "colors" | "sizes";
+export type PublishGap = "name_en" | "category" | "price" | "images" | "colors" | "sizes";
 
 export type Attention = {
   product: ProductRef;

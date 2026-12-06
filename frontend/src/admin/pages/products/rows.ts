@@ -3,8 +3,10 @@ import type { Status } from "../../api/types";
 import { pieces } from "../../../i18n/format";
 import { plural, products } from "../../lib/arabic";
 
-export const categoryLabel = (row: ProductRow) =>
-  row.category.parent ? `${row.category.parent} · ${row.category.name}` : row.category.name;
+export function categoryLabel({ category }: ProductRow): string {
+  if (!category) return "بدون قسم";
+  return category.parent ? `${category.parent} · ${category.name}` : category.name;
+}
 
 export function stockText(row: ProductRow): { main: string; sub: string; alert: boolean } {
   if (!row.variant_count) return { main: "مفيش مقاسات", sub: "", alert: false };

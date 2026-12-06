@@ -3,6 +3,7 @@ import { pieces } from "../../../i18n/format";
 
 export const GAP_NAMES: Record<PublishGap, string> = {
   name_en: "الاسم بالإنجليزي",
+  category: "القسم",
   price: "السعر",
   images: "الصور",
   colors: "الألوان",

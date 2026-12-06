@@ -7,8 +7,17 @@ from decimal import Decimal
 LOW_STOCK = 4  # pieces left in a published product before the dashboard says so
 
 
+MAX_IMAGES = 6
+
+
 def publish_gaps(
-    *, name_en: str, price: Decimal, images: int, colors: int, sizes: int
+    *,
+    name_en: str,
+    category: bool,
+    price: Decimal,
+    images: int,
+    colors: int,
+    sizes: int,
 ) -> list[str]:
     """What a product still needs before shoppers can see it, by field.
 
@@ -17,6 +26,7 @@ def publish_gaps(
     """
     gaps = {
         "name_en": not name_en.strip(),
+        "category": not category,
         "price": price <= 0,
         "images": images == 0,
         "colors": colors == 0,
