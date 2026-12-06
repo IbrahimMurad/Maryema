@@ -147,4 +147,5 @@ MAILERS: dict[str, dict[str, Any]] = {
 }
 
 # Admin under a hard-to-guess path in production.
-ADMIN_URL = env("DJANGO_ADMIN_URL", default="admin/")
+# Django's own admin, a developer tool; /admin is the owner's app.
+ADMIN_URL = env("DJANGO_ADMIN_URL", default="django-admin/")

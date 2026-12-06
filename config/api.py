@@ -11,11 +11,13 @@ from ninja import Schema
 from maryema.catalog.api.public import router as catalog_router
 from maryema.orders.api.public import router as orders_router
 from maryema.store.api.public import router as store_router
+from maryema.users.api.auth import router as admin_auth_router
 
 api = NinjaAPI(title="Maryema API", version="1.0.0")
 api.add_router("/catalog/", catalog_router)
 api.add_router("/store/", store_router)
 api.add_router("/orders/", orders_router)
+api.add_router("/admin/auth/", admin_auth_router)
 
 
 class HealthOut(Schema):
