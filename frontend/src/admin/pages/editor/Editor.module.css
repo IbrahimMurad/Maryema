@@ -75,46 +75,6 @@
   animation: mry-dot 1.4s ease-in-out infinite;
 }
 
-.summary {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: var(--error-bg);
-  color: var(--error-ink);
-}
-
-.summary > span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.summary ul {
-  margin: 0;
-  padding: 0;
-  padding-inline-start: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.summary button {
-  border: 0;
-  background: transparent;
-  padding: 2px 0;
-  font: inherit;
-  color: var(--error-ink);
-  text-decoration: underline;
-  cursor: pointer;
-  text-align: start;
-}
-
 /* Category and price */
 
 .reveal {
@@ -781,55 +741,4 @@
 .checks li[data-done] .tick {
   background: var(--butter);
   border-color: var(--coral);
-}
-
-/* Save bar */
-
-.saveBar {
-  position: sticky;
-  bottom: 12px;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 18px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  box-shadow: 0 12px 32px rgba(69, 63, 61, 0.14);
-}
-
-.saveState {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--body);
-}
-
-.saveState[data-dirty] {
-  color: var(--brick);
-}
-
-.saveActions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.save {
-  min-width: 150px;
-}
-
-.spinner {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2.5px solid rgba(255, 255, 255, 0.35);
-  border-top-color: var(--white);
-  box-sizing: border-box;
-  animation: mry-spin 0.8s linear infinite;
 }

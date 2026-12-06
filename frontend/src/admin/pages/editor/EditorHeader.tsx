@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 
 import { Icon } from "../../../components/Icon";
-import { pulse } from "../../../lib/useBump";
 import type { Status } from "../../api/types";
+import { ErrorSummary } from "../../components/ErrorSummary";
 import { StatusPill } from "../../components/StatusPill";
 import { plural } from "../../lib/arabic";
 import type { Errors, FieldKey } from "./draft";
@@ -38,23 +38,11 @@ export function EditorHeader({ title, status, dirty, errors, tried, shakes }: Pr
         </div>
       </div>
 
-      {problems.length > 0 && (
-        <div role="alert" className={styles.summary} style={{ animation: pulse(shakes, "shake") }}>
-          <span>
-            <Icon name="alert" size={20} />
-            {`فيه ${plural(problems.length, "حاجة واحدة ناقصة", "حاجتين ناقصين", "حاجات ناقصة", "حاجة ناقصة")} قبل الحفظ`}
-          </span>
-          <ul>
-            {problems.map((key) => (
-              <li key={key}>
-                <button type="button" onClick={() => document.getElementById(FIELD_IDS[key])?.focus()}>
-                  {errors[key]}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <ErrorSummary
+        title={`فيه ${plural(problems.length, "حاجة واحدة ناقصة", "حاجتين ناقصين", "حاجات ناقصة", "حاجة ناقصة")} قبل الحفظ`}
+        items={problems.map((key) => ({ key, text: errors[key] ?? "", target: FIELD_IDS[key] }))}
+        shakes={shakes}
+      />
     </>
   );
 }

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { useBlocker, useNavigate } from "react-router";
+import { useRef, useState } from "react";
+import { useNavigate } from "react-router";
 
 import { ApiError } from "../../../api/client";
 import { Button } from "../../../components/Button";
@@ -9,6 +9,7 @@ import type { Category } from "../../api/categories";
 import { type EditProduct, type SaveErrors, useDeleteProduct, useSaveProduct } from "../../api/editor";
 import type { Attribute, Color, Size } from "../../api/options";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
+import { LeaveGuard } from "../../components/LeaveGuard";
 import panel from "../../components/panel.module.css";
 import { AttributesCard } from "./AttributesCard";
 import { BasicsCard } from "./BasicsCard";
@@ -63,18 +64,6 @@ export function Editor({ product, initial, categories, colors, sizes, attributes
     setDraft((latest) => ({ ...latest, ...(typeof update === "function" ? update(latest) : update) }));
     setFromServer({});
   };
-
-  // Unsaved changes: ask before leaving within the admin, warn before closing the tab.
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
-      dirty && !leaving.current && currentLocation.pathname !== nextLocation.pathname,
-  );
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
 
   const leave = (to: string) => {
     leaving.current = true;
@@ -176,16 +165,7 @@ export function Editor({ product, initial, categories, colors, sizes, attributes
         onSave={submit}
       />
 
-      {blocker.state === "blocked" && (
-        <ConfirmDialog
-          icon="alert"
-          title="الخروج من غير حفظ؟"
-          body="التغييرات اللي اتعملت على المنتج هتضيع."
-          cancel="رجوع للتعديل"
-          confirm={{ label: "خروج من غير حفظ", onClick: () => blocker.proceed() }}
-          onClose={() => blocker.reset()}
-        />
-      )}
+      <LeaveGuard when={dirty} skip={leaving} body="التغييرات اللي اتعملت على المنتج هتضيع." />
       {deleting && (
         <ConfirmDialog
           title={`حذف «${name || "المنتج"}»؟`}

@@ -1,0 +1,39 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--error-bg);
+  color: var(--error-ink);
+}
+
+.summary > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.summary ul {
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.summary button {
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  font: inherit;
+  color: var(--error-ink);
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: start;
+}

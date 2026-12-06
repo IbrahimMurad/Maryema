@@ -4,7 +4,7 @@ import form from "./form.module.css";
 
 type Props = {
   id: string;
-  label: string;
+  label: ReactNode;
   required?: boolean;
   optional?: boolean;
   error?: string;

@@ -9,3 +9,4 @@ export { EditorPage } from "./pages/editor/EditorPage";
 export { LoginPage } from "./pages/LoginPage";
 export { OptionsPage } from "./pages/options/OptionsPage";
 export { ProductsPage } from "./pages/products/ProductsPage";
+export { SettingsPage } from "./pages/settings/SettingsPage";
