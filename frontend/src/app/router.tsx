@@ -4,6 +4,7 @@ import { ShopLayout } from "../shop/layout/ShopLayout";
 import type { ShopHandle } from "../shop/layout/shell";
 import { BagPage } from "../shop/pages/bag/BagPage";
 import { CategoriesPage } from "../shop/pages/CategoriesPage";
+import { CheckoutPage } from "../shop/pages/checkout/CheckoutPage";
 import { HomePage } from "../shop/pages/HomePage";
 import { ListPage } from "../shop/pages/list/ListPage";
 import { NotFoundPage } from "../shop/pages/NotFoundPage";
@@ -25,6 +26,7 @@ export const router = createBrowserRouter([
       { path: "sale", element: <ListPage mode="sale" />, handle: handle({ tab: "cats", bottom: "nav" }) },
       { path: "saved", element: <SavedPage />, handle: handle({ tab: "saved", bottom: "nav" }) },
       { path: "bag", element: <BagPage />, handle: handle({ tab: "bag", bottom: "nav" }) },
+      { path: "checkout", element: <CheckoutPage />, handle: handle({ bottom: "cta" }) },
       { path: "p/:slug", element: <ProductPage />, handle: handle({ bottom: "cta" }) },
       { path: "search", element: <SearchPage /> },
       { path: "sent", element: <SentPage /> },

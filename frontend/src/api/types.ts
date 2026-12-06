@@ -72,6 +72,8 @@ export type Store = {
 };
 
 export type OrderLine = { variant_id: number; qty: number };
+/** Checkout's delivery details, as the order message shows them. */
+export type Customer = { name: string; phone: string; governorate: string; address: string; note: string };
 export type WhatsAppOrder = { reference: string; text: string; url: string; total: number };
 /** A line the shop can't fill (409): `stock` is what is left, 0 when gone. */
 export type Shortage = { variant_id: number; stock: number };

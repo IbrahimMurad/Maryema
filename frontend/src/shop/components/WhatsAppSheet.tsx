@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 import { useStoreInfo } from "../../api/catalog";
 import { shortagesOf, useWhatsAppOrder } from "../../api/orders";
-import type { OrderLine, Shortage } from "../../api/types";
+import type { Customer, OrderLine, Shortage } from "../../api/types";
 import { Button } from "../../components/Button";
 import { Icon } from "../../components/Icon";
 import { useLanguage } from "../../i18n/language";
@@ -12,6 +12,8 @@ import styles from "./WhatsAppSheet.module.css";
 
 type Props = {
   lines: OrderLine[];
+  /** Delivery details from checkout; none for a quick order. */
+  customer?: Customer | null;
   onClose: () => void;
   /** WhatsApp opened with the message: go to the sent screen. */
   onSent: (reference: string) => void;
@@ -20,9 +22,9 @@ type Props = {
 };
 
 /** The order message as it will be sent, and the button that opens WhatsApp. */
-export function WhatsAppSheet({ lines, onClose, onSent, onUnavailable }: Props) {
+export function WhatsAppSheet({ lines, customer = null, onClose, onSent, onUnavailable }: Props) {
   const { t } = useLanguage();
-  const order = useWhatsAppOrder(lines);
+  const order = useWhatsAppOrder(lines, customer);
   const whatsapp = useStoreInfo().data?.whatsapp;
   const error = order.error;
   const soldOut = shortagesOf(error).length > 0;

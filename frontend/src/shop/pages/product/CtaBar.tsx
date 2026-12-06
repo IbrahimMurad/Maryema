@@ -1,6 +1,7 @@
 import { Icon } from "../../../components/Icon";
 import { useLanguage } from "../../../i18n/language";
 import { money } from "../../../i18n/format";
+import { BottomBar } from "../../components/BottomBar";
 import styles from "./CtaBar.module.css";
 
 type Props = { total: number; soldOut: boolean; onQuickOrder: () => void; onAdd: () => void };
@@ -9,7 +10,7 @@ type Props = { total: number; soldOut: boolean; onQuickOrder: () => void; onAdd:
 export function CtaBar({ total, soldOut, onQuickOrder, onAdd }: Props) {
   const { t, lang } = useLanguage();
   return (
-    <div className={styles.bar}>
+    <BottomBar>
       <button
         type="button"
         className={`mry-press ${styles.whatsapp}`}
@@ -24,6 +25,6 @@ export function CtaBar({ total, soldOut, onQuickOrder, onAdd }: Props) {
         <Icon name="bag" size={20} />
         {soldOut ? t.soldOut : `${t.addToBag} · ${money(total, lang)}`}
       </button>
-    </div>
+    </BottomBar>
   );
 }

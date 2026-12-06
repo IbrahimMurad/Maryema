@@ -1,0 +1,149 @@
+.page {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: mry-fade 0.3s ease;
+}
+
+/* Order summary */
+.summary {
+  background: var(--sand);
+  border-radius: 18px;
+}
+
+.summary > button {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+
+.summaryEnd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  animation: mry-fade 0.25s ease;
+}
+
+.summary li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summary li strong {
+  white-space: nowrap;
+}
+
+/* Form */
+.errorSummary {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--error-bg);
+  color: var(--error-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.control {
+  box-sizing: border-box;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+input.control,
+select.control {
+  height: 48px;
+  padding: 0 14px;
+}
+
+select.control {
+  padding: 0 12px;
+}
+
+textarea.control {
+  padding: 12px 14px;
+  line-height: 1.6;
+  resize: none;
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--brick);
+}
+
+/* The number reads left to right but lines up with the form's side. */
+.phone {
+  text-align: left;
+}
+
+:global([dir="rtl"]) .phone {
+  text-align: right;
+}
+
+.fieldError {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brick);
+}
+
+.payNote {
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.payNote svg {
+  flex: none;
+}
+
+.send {
+  flex: 1;
+  font-size: 16px;
+}
