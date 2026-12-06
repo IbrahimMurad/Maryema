@@ -2,5 +2,5 @@
 export { AdminLayout } from "./layout/AdminLayout";
 export { AdminRoot } from "./layout/AdminRoot";
 export { AdminNotFound } from "./pages/AdminNotFound";
-export { DashboardPage } from "./pages/DashboardPage";
+export { DashboardPage } from "./pages/dashboard/DashboardPage";
 export { LoginPage } from "./pages/LoginPage";

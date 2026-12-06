@@ -4,11 +4,12 @@ import { Icon } from "../../components/Icon";
 import type { IconName } from "../../components/icons";
 import { useToast } from "../../components/toast/context";
 import { type Owner, useLogout } from "../api/auth";
+import { useDashboard } from "../api/dashboard";
 import styles from "./Sidebar.module.css";
 
-const SECTIONS: { to: string; label: string; icon: IconName; end?: boolean }[] = [
+const SECTIONS: { to: string; label: string; icon: IconName; end?: boolean; counted?: boolean }[] = [
   { to: "/admin", label: "الرئيسية", icon: "dashboard", end: true },
-  { to: "/admin/products", label: "المنتجات", icon: "box" },
+  { to: "/admin/products", label: "المنتجات", icon: "box", counted: true },
   { to: "/admin/categories", label: "الأقسام", icon: "layers" },
   { to: "/admin/options", label: "الألوان والمقاسات", icon: "palette" },
   { to: "/admin/attributes", label: "الخصائص", icon: "tag" },
@@ -19,6 +20,7 @@ const SECTIONS: { to: string; label: string; icon: IconName; end?: boolean }[] =
 export function Sidebar({ owner }: { owner: Owner }) {
   const logout = useLogout();
   const toast = useToast();
+  const active = useDashboard().data?.active_products;
 
   const signOut = () =>
     logout.mutate(undefined, {
@@ -46,6 +48,11 @@ export function Sidebar({ owner }: { owner: Owner }) {
                     <Icon name={section.icon} size={20} />
                   </span>
                   <span className={styles.label}>{section.label}</span>
+                  {section.counted && active !== undefined && (
+                    <span className={styles.count} aria-label={`${active} منتج`}>
+                      {active}
+                    </span>
+                  )}
                 </NavLink>
               </li>
             ))}

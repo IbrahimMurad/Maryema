@@ -1,0 +1,41 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.pill[data-status="published"] {
+  background: var(--butter);
+  color: var(--ink);
+}
+.pill[data-status="published"] .dot {
+  background: var(--coral);
+}
+
+.pill[data-status="draft"] {
+  background: #f1e4ee;
+  color: var(--plum);
+}
+.pill[data-status="draft"] .dot {
+  background: #a9799a;
+}
+
+.pill[data-status="archived"] {
+  background: #efe9e6;
+  color: var(--body);
+}
+.pill[data-status="archived"] .dot {
+  background: #8c827d;
+}
