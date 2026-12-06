@@ -5,8 +5,8 @@ import { Button } from "../../../components/Button";
 import { Icon } from "../../../components/Icon";
 import type { IconName } from "../../../components/icons";
 import { useToast } from "../../../components/toast/context";
+import { prettyPhone } from "../../../i18n/format";
 import panel from "../../components/panel.module.css";
-import { phoneNumber } from "../../lib/arabic";
 import styles from "./Dashboard.module.css";
 
 const SHORTCUTS: { label: string; icon: IconName; to: string; state?: object }[] = [
@@ -51,7 +51,7 @@ export function WhatsAppCard() {
         الطلبات بتوصل على
       </span>
       <span dir="ltr" className={styles.waNumber}>
-        {store.data ? phoneNumber(store.data.whatsapp) : "…"}
+        {store.data ? prettyPhone(store.data.whatsapp) || "—" : "…"}
       </span>
       <p>مفيش دفع أونلاين في المرحلة دي: العميلة بتبعت الطلب على واتساب وبتدفع كاش عند الاستلام.</p>
       <div className={styles.waActions}>

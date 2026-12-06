@@ -41,9 +41,11 @@ def _per_product(model: type[Model], value: Any, **filters: Any) -> Coalesce:
 
 
 def with_totals(products: QuerySet[Product]) -> QuerySet[Product]:
-    """Adds image_count, color_count, size_count, stock_total and out_count."""
+    """Adds image_count, variant_count, color_count, size_count, stock_total
+    and out_count."""
     return products.annotate(
         image_count=_per_product(ProductImage, Count("pk")),
+        variant_count=_per_product(Variant, Count("pk")),
         color_count=_per_product(Variant, Count("color", distinct=True)),
         size_count=_per_product(Variant, Count("size", distinct=True)),
         stock_total=_per_product(Variant, Sum("stock")),
@@ -161,3 +163,62 @@ def dashboard(attention_limit: int = 5, recent_limit: int = 6) -> Dashboard:
             products.order_by("-updated_at").prefetch_related("images")[:recent_limit]
         ),
     )
+
+
+STATUS_COUNTS = {
+    "all": Count("pk"),
+    "published": Count("pk", filter=Q(status=Product.Status.PUBLISHED)),
+    "draft": Count("pk", filter=Q(status=Product.Status.DRAFT)),
+    "archived": Count("pk", filter=Q(status=Product.Status.ARCHIVED)),
+}
+
+
+@dataclass(frozen=True)
+class ProductList:
+    items: list[Product]  # with_totals(), category and parent, photos
+    counts: dict[str, int]  # per status tab, within the search and category
+    shop_total: int
+    shop_published: int
+
+
+def product_list(
+    q: str = "", category: int | None = None, status: str | None = None
+) -> ProductList:
+    """The products table: searched, in a category (with its sub-categories),
+    then one status tab. Newest first."""
+    found = Product.objects.all()
+    if category is not None:
+        picked = Category.objects.filter(pk=category).first()
+        found = found.in_category(picked) if picked else found.none()
+    if q.strip():
+        found = found.search(q)
+    shown = found.filter(status=status) if status else found
+    shop = Product.objects.aggregate(**STATUS_COUNTS)
+    return ProductList(
+        items=list(
+            with_totals(shown)
+            .select_related("category__parent")
+            .prefetch_related("images")
+        ),
+        counts=found.aggregate(**STATUS_COUNTS),
+        shop_total=shop["all"],
+        shop_published=shop["published"],
+    )
+
+
+def categories() -> list[Category]:
+    """Every category, each top-level one followed by its sub-categories,
+    with product_count: products filed directly under it."""
+    rows = list(
+        Category.objects.annotate(product_count=Count("products")).order_by(
+            "position", "id"
+        )
+    )
+    children: dict[int | None, list[Category]] = {}
+    for row in rows:
+        children.setdefault(row.parent_id, []).append(row)
+    return [
+        row
+        for top in children.get(None, [])
+        for row in [top, *children.get(top.pk, [])]
+    ]

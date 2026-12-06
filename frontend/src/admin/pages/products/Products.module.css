@@ -1,0 +1,377 @@
+.page {
+  gap: 16px;
+}
+
+.filters {
+  padding: 16px;
+  gap: 14px;
+}
+
+.search {
+  position: relative;
+  max-width: 440px;
+}
+
+.search input {
+  width: 100%;
+  height: 46px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 0 44px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 13px;
+  inset-inline-start: 14px;
+  display: flex;
+  color: var(--muted);
+}
+
+.clear {
+  position: absolute;
+  top: 1px;
+  inset-inline-end: 1px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--butter);
+  font-weight: 700;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.tab {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tabCount {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--body);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab[aria-selected="true"] {
+  border-bottom-color: var(--ink);
+  font-weight: 700;
+}
+
+.tab[aria-selected="true"] .tabCount {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  padding-inline-start: 18px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--white);
+  animation: mry-rise 0.25s ease;
+}
+
+.bulkText {
+  flex: 1 1 140px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bulk .bulkMain {
+  background: var(--butter);
+  color: var(--ink);
+  padding: 0 18px;
+}
+
+.bulk .bulkQuiet {
+  background: transparent;
+  border: 1.5px solid var(--butter);
+  color: var(--butter);
+  padding: 0 18px;
+}
+
+.bulkClose {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: transparent;
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Positioned so absolutely placed children (the hidden column label) stay
+ * inside its scroll box instead of widening the page. */
+.tableBox {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow-x: auto;
+}
+
+.table {
+  min-width: 820px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 52px minmax(240px, 2.6fr) minmax(110px, 1fr) minmax(140px, 1.3fr) minmax(110px, 1fr) 104px;
+  align-items: center;
+  min-height: 76px;
+  border-top: 1px solid var(--line);
+  background: var(--white);
+  transition: background-color 0.15s ease;
+}
+
+.row[data-selected] {
+  background: #fbf3e4;
+}
+
+.headRow {
+  min-height: 48px;
+  border-top: 0;
+  background: var(--sand);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tick {
+  display: flex;
+  justify-content: center;
+}
+
+.tick label {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tick input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.product {
+  min-width: 0;
+}
+
+.product a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.thumb {
+  display: flex;
+}
+
+.thumb[data-faded] {
+  opacity: 0.55;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.names > :first-child {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.names > :last-child {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.price,
+.stock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.price > span {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.price > span[data-tone="sale"] {
+  color: var(--brick);
+}
+
+.price > span[data-tone="none"] {
+  color: var(--muted);
+}
+
+.price s {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stock > :first-child {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.stock > [data-alert] {
+  color: var(--brick);
+}
+
+.stock > :nth-child(2) {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  padding-inline-end: 8px;
+}
+
+.actions button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skelCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 16px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  animation: mry-fade 0.3s ease;
+}
+
+.empty > span {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty strong {
+  font-size: 18px;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.empty button {
+  margin-top: 4px;
+}
+
+.foot {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}

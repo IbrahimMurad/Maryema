@@ -7,7 +7,11 @@ the CSRF token too (SessionAuthIsStaff checks both).
 from ninja import Router
 from ninja.security import SessionAuthIsStaff
 
+from .categories import router as categories_router
 from .dashboard import router as dashboard_router
+from .products import router as products_router
 
 router = Router(auth=SessionAuthIsStaff(), tags=["admin"])
 router.add_router("/dashboard", dashboard_router)
+router.add_router("/products", products_router)
+router.add_router("/categories", categories_router)

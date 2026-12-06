@@ -51,6 +51,7 @@ export const router = createBrowserRouter([
         ...admin("AdminLayout"),
         children: [
           { index: true, ...admin("DashboardPage") },
+          { path: "products", ...admin("ProductsPage") },
           { path: "*", ...admin("AdminNotFound") },
         ],
       },

@@ -4,3 +4,4 @@ export { AdminRoot } from "./layout/AdminRoot";
 export { AdminNotFound } from "./pages/AdminNotFound";
 export { DashboardPage } from "./pages/dashboard/DashboardPage";
 export { LoginPage } from "./pages/LoginPage";
+export { ProductsPage } from "./pages/products/ProductsPage";
