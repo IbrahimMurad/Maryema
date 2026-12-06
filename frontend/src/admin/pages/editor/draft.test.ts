@@ -16,7 +16,7 @@ const category = (id: number, parent_id: number | null): Category => ({
   position: 0,
   product_count: 0,
 });
-const size = (id: number, position: number): Size => ({ id, name_ar: "", name_en: "", group: "", position, product_count: 0 });
+const size = (id: number, position: number): Size => ({ id, name_ar: "", name_en: "", group: "letters", position, product_count: 0 });
 
 const product: EditProduct = {
   id: 7,

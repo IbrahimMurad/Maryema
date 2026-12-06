@@ -1,0 +1,209 @@
+.page {
+  gap: 16px;
+}
+
+.panels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.colors {
+  flex: 3 1 460px;
+}
+
+.sizes {
+  flex: 2 1 340px;
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.total {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Colours */
+.colorGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.color {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 10px;
+  padding-inline: 12px 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  animation: mry-rise 0.3s ease;
+}
+
+.swatch {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.colorText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* The hex code reads left to right but lines up with the Arabic on the right. */
+.colorText > [dir="ltr"] {
+  align-self: flex-start;
+}
+
+.colorText > span:first-child {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* The colour dialog */
+.swatchRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.preview {
+  width: 96px;
+  height: 132px;
+  flex: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--sand);
+  display: flex;
+  padding-top: 8px;
+  box-sizing: border-box;
+}
+
+.hexField {
+  flex: 1;
+  min-width: 0;
+}
+
+.hexRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.picker {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  padding: 2px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.hex {
+  text-align: right;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.names > * {
+  flex-basis: 180px;
+}
+
+/* Sizes */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sizeChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sizeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  padding-inline: 14px 2px;
+  border-radius: 999px;
+  background: var(--sand);
+  font-size: 15px;
+  font-weight: 700;
+  animation: mry-rise 0.25s ease;
+}
+
+.sizeChip button {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.none {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.addSize {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.addRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sizeInput {
+  flex: 1 1 120px;
+  width: auto;
+  text-align: right;
+}
+
+.groupSelect {
+  flex: 1 1 150px;
+  width: auto;
+  padding: 0 10px;
+}
+
+.addButton {
+  padding: 0 18px;
+}

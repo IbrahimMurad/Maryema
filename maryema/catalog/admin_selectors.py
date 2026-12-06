@@ -248,18 +248,28 @@ def product_for_editor(pk: int) -> Product:
     )
 
 
+def _stocked_in() -> Count:
+    return Count("variants__product", distinct=True)
+
+
 def colors() -> QuerySet[Color]:
-    """With product_count: products offering the colour."""
-    return Color.objects.annotate(
-        product_count=Count("variants__product", distinct=True)
-    )
+    """With product_count: products stocked in the colour."""
+    return Color.objects.annotate(product_count=_stocked_in())
+
+
+def color(pk: int) -> Color:
+    """One colour, with product_count. Raises Http404."""
+    return get_object_or_404(colors(), pk=pk)
 
 
 def sizes() -> QuerySet[Size]:
     """In size order, with product_count."""
-    return Size.objects.annotate(
-        product_count=Count("variants__product", distinct=True)
-    )
+    return Size.objects.annotate(product_count=_stocked_in())
+
+
+def size(pk: int) -> Size:
+    """One size, with product_count. Raises Http404."""
+    return get_object_or_404(sizes(), pk=pk)
 
 
 def attributes() -> QuerySet[Attribute]:
