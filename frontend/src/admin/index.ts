@@ -1,0 +1,6 @@
+/** The admin's pages, loaded as one chunk the first time /admin opens. */
+export { AdminLayout } from "./layout/AdminLayout";
+export { AdminRoot } from "./layout/AdminRoot";
+export { AdminNotFound } from "./pages/AdminNotFound";
+export { DashboardPage } from "./pages/DashboardPage";
+export { LoginPage } from "./pages/LoginPage";

@@ -1,3 +1,4 @@
+import { type ComponentType } from "react";
 import { createBrowserRouter } from "react-router";
 
 import { ShopLayout } from "../shop/layout/ShopLayout";
@@ -15,6 +16,13 @@ import { SentPage } from "../shop/pages/SentPage";
 
 const handle = (value: ShopHandle) => value;
 
+type AdminModule = typeof import("../admin");
+
+/** An admin route's page, from the admin chunk. */
+const admin = (name: keyof AdminModule) => ({
+  lazy: async () => ({ Component: (await import("../admin"))[name] as ComponentType }),
+});
+
 export const router = createBrowserRouter([
   {
     element: <ShopLayout />,
@@ -31,6 +39,21 @@ export const router = createBrowserRouter([
       { path: "search", element: <SearchPage /> },
       { path: "sent", element: <SentPage /> },
       { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+  {
+    path: "admin",
+    ...admin("AdminRoot"),
+    hydrateFallbackElement: <div style={{ minHeight: "100dvh" }} />, // while the admin chunk loads
+    children: [
+      { path: "login", ...admin("LoginPage") },
+      {
+        ...admin("AdminLayout"),
+        children: [
+          { index: true, ...admin("DashboardPage") },
+          { path: "*", ...admin("AdminNotFound") },
+        ],
+      },
     ],
   },
 ]);

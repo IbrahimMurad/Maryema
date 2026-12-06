@@ -11,7 +11,7 @@ import { badgeOf } from "../../components/badge";
 import { ProductScroller } from "../../components/ProductGrid";
 import { WhatsAppSheet } from "../../components/WhatsAppSheet";
 import { Header } from "../../layout/Header";
-import { useToast } from "../../layout/toast-context";
+import { useToast } from "../../../components/toast/context";
 import { bag } from "../../state/bag";
 import { Accordions } from "./Accordions";
 import { CtaBar } from "./CtaBar";

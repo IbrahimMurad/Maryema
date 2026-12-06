@@ -6,7 +6,8 @@ import { ShellContext, type ShopHandle } from "./shell";
 import styles from "./ShopLayout.module.css";
 import { Splash } from "./Splash";
 import { TabBar } from "./TabBar";
-import { ToastProvider, ToastView } from "./toast";
+import { ToastProvider, ToastView } from "../../components/toast/Toast";
+import { DocumentLanguage } from "../../i18n/DocumentLanguage";
 
 /** Every shop page: the page itself, the tab bar, the drawer and the toast. */
 export function ShopLayout() {
@@ -20,6 +21,7 @@ export function ShopLayout() {
   return (
     <ShellContext.Provider value={shell}>
       <ToastProvider>
+        <DocumentLanguage />
         <div className={styles.app} data-bottom={handle.bottom}>
           <Outlet />
         </div>

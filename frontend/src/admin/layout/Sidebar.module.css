@@ -1,0 +1,166 @@
+.aside {
+  flex: 1 1 240px;
+  background: var(--sand);
+  border-inline-end: 1px solid var(--line);
+}
+
+.inner {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 22px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px;
+}
+
+.brand img {
+  display: block;
+}
+
+.brand div {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* A column beside the page; a grid of buttons above it on narrow screens. */
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nav li {
+  flex: 1 1 150px;
+  display: flex;
+}
+
+.link {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 12px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.icon {
+  display: inline-flex;
+  color: var(--muted);
+}
+
+.label {
+  flex: 1;
+}
+
+/* The page's section: lifted, with a coral bar on its start edge. */
+.link[aria-current="page"] {
+  background: var(--white);
+  box-shadow:
+    0 2px 8px rgba(69, 63, 61, 0.08),
+    inset -4px 0 0 var(--coral);
+  font-weight: 700;
+}
+
+.link[aria-current="page"] .icon {
+  color: var(--brick);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid #e5d6ba;
+  padding-top: 14px;
+}
+
+.shop,
+.logout {
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.shop {
+  color: var(--plum);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logout {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: start;
+}
+
+.owner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.role {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.email {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}

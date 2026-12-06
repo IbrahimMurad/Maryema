@@ -1,12 +1,11 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { Icon } from "../../components/Icon";
+import { Icon } from "../Icon";
 import styles from "./Toast.module.css";
-import { ShowToastContext, ToastStateContext, type ToastMessage, type ToastState } from "./toast-context";
+import { ShowToastContext, ToastStateContext, type ToastMessage, type ToastState } from "./context";
 
-const VISIBLE_MS = 2800;
-
-export function ToastProvider({ children }: { children: ReactNode }) {
+/** Holds the one toast on screen; `duration` is how long it stays, in ms. */
+export function ToastProvider({ children, duration = 2800 }: { children: ReactNode; duration?: number }) {
   const [toast, setToast] = useState<ToastState>(null);
   const timer = useRef<number | undefined>(undefined);
 
@@ -14,8 +13,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const show = useCallback((message: ToastMessage) => {
     setToast((current) => ({ message, id: (current?.id ?? 0) + 1 }));
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setToast(null), VISIBLE_MS);
-  }, []);
+    timer.current = window.setTimeout(() => setToast(null), duration);
+  }, [duration]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const state = useMemo(() => ({ toast, hide }), [toast, hide]);
@@ -26,7 +25,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** The dark pill above the tab bar: a check, the text, and maybe an action. */
+/** The dark pill near the bottom: a check, the text, and maybe an action. */
 export function ToastView({ bottom }: { bottom: number }) {
   const { toast, hide } = useContext(ToastStateContext);
   return (

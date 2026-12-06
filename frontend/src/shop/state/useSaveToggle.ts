@@ -1,5 +1,5 @@
 import { useLanguage } from "../../i18n/language";
-import { useToast } from "../layout/toast-context";
+import { useToast } from "../../components/toast/context";
 import { toggleSaved } from "./saved";
 
 /** Save or unsave a piece and say so in the toast. */

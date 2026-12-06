@@ -11,7 +11,7 @@ import { pulse } from "../../../lib/useBump";
 import { BottomBar } from "../../components/BottomBar";
 import { WhatsAppSheet } from "../../components/WhatsAppSheet";
 import { Header } from "../../layout/Header";
-import { useToast } from "../../layout/toast-context";
+import { useToast } from "../../../components/toast/context";
 import { bag, useBag } from "../../state/bag";
 import { detailsStore, rememberDetails } from "../../state/details";
 import styles from "./CheckoutPage.module.css";

@@ -7,7 +7,7 @@ import { ErrorMessage, Message } from "../../../components/Message";
 import { useLanguage } from "../../../i18n/language";
 import { money } from "../../../i18n/format";
 import { Header } from "../../layout/Header";
-import { useToast } from "../../layout/toast-context";
+import { useToast } from "../../../components/toast/context";
 import { bag, useBag } from "../../state/bag";
 import { BagLineItem, BagLineSkeleton } from "./BagLineItem";
 import styles from "./BagPage.module.css";

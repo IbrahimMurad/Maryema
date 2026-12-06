@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 
 import { LanguageContext, type Lang } from "./language";
 import { ar, en } from "./shop-strings";
@@ -13,14 +13,9 @@ function initialLang(): Lang {
   }
 }
 
-/** Arabic by default; the choice is remembered and drives <html lang dir>. */
+/** The shop's language: Arabic by default, the choice remembered. */
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initialLang);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);

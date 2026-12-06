@@ -1,0 +1,22 @@
+.shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  min-height: 100dvh;
+}
+
+/* Beside the sidebar on wide screens, under it on narrow ones. */
+.main {
+  flex: 999 1 0;
+  min-width: 60%;
+  box-sizing: border-box;
+  padding: 28px clamp(16px, 3vw, 36px) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wait {
+  min-height: 100dvh;
+  background: var(--cream);
+}
