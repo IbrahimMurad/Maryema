@@ -3,5 +3,6 @@ export { AdminLayout } from "./layout/AdminLayout";
 export { AdminRoot } from "./layout/AdminRoot";
 export { AdminNotFound } from "./pages/AdminNotFound";
 export { DashboardPage } from "./pages/dashboard/DashboardPage";
+export { EditorPage } from "./pages/editor/EditorPage";
 export { LoginPage } from "./pages/LoginPage";
 export { ProductsPage } from "./pages/products/ProductsPage";

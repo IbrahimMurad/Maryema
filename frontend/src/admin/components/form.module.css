@@ -1,0 +1,152 @@
+/* The admin's form parts: fields, chips and notes, shared by every page. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.req {
+  color: var(--brick);
+}
+
+.optional {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  height: 46px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+textarea.input {
+  height: auto;
+  padding: 12px 14px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--brick);
+}
+
+.error {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brick);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.row > .field {
+  flex: 1 1 240px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-radius: 14px;
+}
+
+/* A pill to pick: pressed (toggle) or checked (radio). */
+.chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--butter);
+  font-weight: 700;
+}
+
+/* A quiet sand note with an icon. */
+.note {
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--sand);
+  font-size: 14px;
+  color: var(--body);
+}
+
+.warn {
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--error-bg);
+  color: var(--error-ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Two or three choices side by side, e.g. عربي / English. */
+.segments {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--sand);
+}
+
+.segments button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.segments button[aria-selected="true"] {
+  background: var(--white);
+  box-shadow: 0 1px 4px rgba(69, 63, 61, 0.12);
+  font-weight: 700;
+}

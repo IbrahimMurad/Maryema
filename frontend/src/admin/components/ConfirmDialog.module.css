@@ -1,0 +1,52 @@
+.body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.icon[data-tone="danger"] {
+  background: var(--error-bg);
+  color: var(--brick);
+}
+
+.body h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.body p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.actions .yes {
+  padding: 0 18px;
+}
+
+.actions .yes[data-tone="danger"] {
+  background: var(--brick);
+}
