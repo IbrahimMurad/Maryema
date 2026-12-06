@@ -254,7 +254,8 @@ def _stocked_in() -> Count:
 
 def colors() -> QuerySet[Color]:
     """With product_count: products stocked in the colour."""
-    return Color.objects.annotate(product_count=_stocked_in())
+    # Meta.ordering doesn't apply to aggregating queries: order explicitly.
+    return Color.objects.annotate(product_count=_stocked_in()).order_by("name_ar")
 
 
 def color(pk: int) -> Color:
@@ -264,7 +265,7 @@ def color(pk: int) -> Color:
 
 def sizes() -> QuerySet[Size]:
     """In size order, with product_count."""
-    return Size.objects.annotate(product_count=_stocked_in())
+    return Size.objects.annotate(product_count=_stocked_in()).order_by("position", "id")
 
 
 def size(pk: int) -> Size:
@@ -272,7 +273,29 @@ def size(pk: int) -> Size:
     return get_object_or_404(sizes(), pk=pk)
 
 
+def _values() -> QuerySet[AttributeValue]:
+    return AttributeValue.objects.annotate(product_count=Count("products")).order_by(
+        "position", "id"
+    )
+
+
 def attributes() -> QuerySet[Attribute]:
-    """Each with its values (product_count on each value)."""
-    values = AttributeValue.objects.annotate(product_count=Count("products"))
-    return Attribute.objects.prefetch_related(Prefetch("values", values))
+    """In the specs table's order, each with its values. product_count: on the
+    attribute, products with any of its values; on each value, with that one."""
+    return (
+        Attribute.objects.annotate(
+            product_count=Count("values__products", distinct=True)
+        )
+        .order_by("position", "id")
+        .prefetch_related(Prefetch("values", _values()))
+    )
+
+
+def attribute(pk: int) -> Attribute:
+    """One attribute, as attributes() gives it. Raises Http404."""
+    return get_object_or_404(attributes(), pk=pk)
+
+
+def attribute_value(pk: int) -> AttributeValue:
+    """One value, with product_count. Raises Http404."""
+    return get_object_or_404(_values(), pk=pk)

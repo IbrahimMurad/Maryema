@@ -1,0 +1,202 @@
+.page {
+  gap: 16px;
+}
+
+.intro {
+  max-width: 760px;
+}
+
+.intro p {
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.card {
+  animation: mry-rise 0.3s ease;
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.names {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.names h2 {
+  color: var(--ink);
+}
+
+.names [data-missing] {
+  color: var(--brick);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.move {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.up {
+  display: inline-flex;
+  transform: rotate(180deg);
+}
+
+/* Values */
+.values {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding-inline: 14px 2px;
+  border-radius: 999px;
+  background: var(--sand);
+  font-size: 15px;
+  font-weight: 700;
+  animation: mry-rise 0.25s ease;
+}
+
+.value span[lang] {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.uses {
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.value button {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.none {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.valueForm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.valueRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.valueInput {
+  flex: 1 1 130px;
+  width: auto;
+  height: 44px;
+}
+
+/* No attributes yet */
+.empty {
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.empty > span {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty strong {
+  font-size: 18px;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.note,
+.tip {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.6;
+}
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tip {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sand);
+  font-size: 13px;
+  color: var(--body);
+}

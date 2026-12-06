@@ -8,7 +8,14 @@ export type SizeGroup = "one" | "free" | "letters" | "length";
 export type Color = { id: number; name_ar: string; name_en: string; hex: string; product_count: number };
 export type Size = { id: number; name_ar: string; name_en: string; group: SizeGroup; position: number; product_count: number };
 export type AttributeValue = { id: number; value_ar: string; value_en: string; position: number; product_count: number };
-export type Attribute = { id: number; name_ar: string; name_en: string; position: number; values: AttributeValue[] };
+export type Attribute = {
+  id: number;
+  name_ar: string;
+  name_en: string;
+  position: number;
+  product_count: number; // products with any of its values
+  values: AttributeValue[];
+};
 
 export type ColorInput = { name_ar: string; name_en: string; hex: string };
 /** 409 on delete: how many products are stocked in it. */

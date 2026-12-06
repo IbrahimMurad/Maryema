@@ -5,7 +5,6 @@ from django.test import Client
 
 from maryema.catalog.models import Product
 from maryema.catalog.models import ProductImage
-from maryema.catalog.models import Size
 from maryema.catalog.tests.factories import ColorFactory
 from maryema.catalog.tests.factories import ProductImageFactory
 from maryema.catalog.tests.factories import SizeFactory
@@ -96,8 +95,8 @@ def test_a_size_goes_last_in_its_group(staff_client: Client) -> None:
     assert added.status_code == 201
     assert added.json()["name_ar"] == "XXL"
     assert free.status_code == 201
-    order = list(Size.objects.values_list("name_ar", flat=True))
-    assert order == ["مقاس واحد", "فري سايز", "S", "XL", "XXL", "52"]
+    listed = [size["name_ar"] for size in staff_client.get(f"{URL}/sizes").json()]
+    assert listed == ["مقاس واحد", "فري سايز", "S", "XL", "XXL", "52"]
 
 
 def test_size_names(staff_client: Client) -> None:

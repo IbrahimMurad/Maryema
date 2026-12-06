@@ -56,6 +56,7 @@ export const router = createBrowserRouter([
           { path: "products/:id", ...admin("EditorPage") },
           { path: "categories", ...admin("CategoriesPage") },
           { path: "options", ...admin("OptionsPage") },
+          { path: "attributes", ...admin("AttributesPage") },
           { path: "*", ...admin("AdminNotFound") },
         ],
       },
